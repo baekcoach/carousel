@@ -304,9 +304,10 @@ header{background:rgba(255,255,255,.9)}
 .psl .pnum{width:58px!important;flex:none}
 .guide .step img{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:10px 0 12px;box-shadow:0 4px 14px rgba(40,30,90,.08)}
 .guide .step ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
-.guide .step ol li{display:flex;gap:9px;align-items:flex-start}
+.guide .step ol li{display:block;position:relative;padding-left:32px}
 .nb{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:50%;background:#ff2d55;color:#fff;font-size:12.5px;font-weight:800;flex:none;padding:0 2px}
-.guide .step ol li>.nb{margin-top:2px}
+.guide .step ol li>.nb:first-child{position:absolute;left:0;top:2px;margin:0}
+.guide .step ol li .sub{display:block;margin-top:4px}
 .guide .where{color:var(--sub);font-size:13.5px!important}
 .guide .ex{background:#f3f1fb;border-radius:6px;padding:1px 6px;font-weight:700;color:#4b3fc7}
 .guide .tipbox{margin-top:12px!important;background:#fff8e1;border-radius:10px;padding:10px 12px;font-size:13.5px!important}
@@ -513,20 +514,20 @@ header{background:rgba(255,255,255,.9)}
 
     <div class="step" id="g1"><h3>① 글 쓰기: 소구점 적고 ChatGPT로 쓰기</h3>
       <p class="where">위쪽 <span class="kbd">🎨 만들기</span> → 왼쪽 <span class="kbd">1 소구점</span></p>
-      <img src="guide-1.jpg?v=4" alt="글 쓰기 화면" loading="lazy">
+      <img src="guide-1.jpg?v=5" alt="글 쓰기 화면" loading="lazy">
       <ol>
         <li><b class="nb">1</b> <b>상품 이름</b> 칸에 상품 이름을 적어요. 예: 무선 핸디 청소기</li>
         <li><b class="nb">2</b> <b>소구점</b> 칸에 장점을 <b>한 줄에 하나씩</b> 적어요. <br><span class="ex">흡입력이 세요 - 카펫 먼지까지 싹</span> 처럼 <b>"장점 - 설명"</b>으로 쓰면 더 좋아요. 장수는 소구점 수에 맞춰 알아서 정해져요.</li>
         <li><b class="nb">3</b> <b>✨ ChatGPT로 글 쓰기</b> 칸 안의 보라색 번호 순서대로 해요.
-          <br>ⓐ <span class="kbd">ChatGPT 열어서 글 쓰기</span>를 누르면 ChatGPT가 새 창으로 열리고 부탁할 글이 <b>이미 들어가 있어요.</b> <b>보내기(↑)</b>만 누르세요. (입력칸이 비어 있으면 붙여넣기)
-          <br>ⓑ ChatGPT 답 아래 <b>📋 복사</b>를 눌러 <b>답 전체</b>를 복사하고, 칸에 붙여 넣어요.
-          <br>ⓒ <span class="kbd">캐러셀에 넣고 다음 →</span>을 누르면 1장, 2장…에 알아서 나눠 들어가고 <b>2 글 고치기</b>로 넘어가요.</li>
+          <span class="sub">ⓐ <span class="kbd">ChatGPT 열어서 글 쓰기</span>를 누르면 ChatGPT가 새 창으로 열리고 부탁할 글이 <b>이미 들어가 있어요.</b> <b>보내기(↑)</b>만 누르세요. (입력칸이 비어 있으면 붙여넣기)</span>
+          <span class="sub">ⓑ ChatGPT 답 아래 <b>📋 복사</b>를 눌러 <b>답 전체</b>를 복사하고, 칸에 붙여 넣어요.</span>
+          <span class="sub">ⓒ <span class="kbd">캐러셀에 넣고 다음 →</span>을 누르면 1장, 2장…에 알아서 나눠 들어가고 <b>2 글 고치기</b>로 넘어가요.</span></li>
       </ol>
       <p class="tipbox">ChatGPT를 안 쓰려면 맨 아래 <span class="kbd">ChatGPT 없이 기본 문구로 넘어가기</span>를 눌러요. 2단계에서 장수(<span class="kbd">−</span> <span class="kbd">+</span>)를 바꾸거나 오른쪽 칸에서 한 장씩 고칠 수 있어요.</p></div>
 
     <div class="step" id="g2"><h3>② 레퍼런스 따라 하기 · 내 API 키 (선택)</h3>
       <p class="where">따라 하고 싶은 캐러셀이 있을 때만 하면 돼요. 안 해도 ①로 글은 다 써져요.</p>
-      <img src="guide-2.jpg?v=4" alt="레퍼런스와 API 키 칸" loading="lazy">
+      <img src="guide-2.jpg?v=5" alt="레퍼런스와 API 키 칸" loading="lazy">
       <ol>
         <li><b class="nb">1</b> 1단계 <span class="kbd">더 넣기</span>를 눌러 열고, <b>레퍼런스 링크</b>에 따라 하고 싶은 게시물 주소를 붙여 넣어요. 그 게시물 글을 복사해서 <b>레퍼런스 글</b> 칸에 넣으면 더 정확해요.</li>
         <li><b class="nb">2</b> 그다음 ①처럼 <span class="kbd">ChatGPT 열어서 글 쓰기</span>를 누르면 레퍼런스 말투까지 따라서 써 줘요.</li>
@@ -545,7 +546,7 @@ header{background:rgba(255,255,255,.9)}
 
     <div class="step" id="g4"><h3>④ AI로 사진 만들기 (사진이 없을 때)</h3>
       <p class="where">왼쪽 <span class="kbd">3 사진</span> → <span class="kbd">✨ AI로 사진 만들기</span></p>
-      <img src="guide-4.jpg?v=4" alt="AI 사진 만들기 창" loading="lazy">
+      <img src="guide-4.jpg?v=5" alt="AI 사진 만들기 창" loading="lazy">
       <ol>
         <li><b class="nb">1</b> <span class="kbd">📎 레퍼런스 올리기</span>로 참고할 사진을 넣어요. (상품 사진, 따라 하고 싶은 사진) <b>레퍼런스가 없으면 만들 수 없어요.</b></li>
         <li><b class="nb">2</b> 어떻게 만들지 골라요. 상품 모양을 지키려면 <b>제품은 그대로, 배경만 새로</b>가 제일 안전해요.</li>
