@@ -184,6 +184,15 @@ input[type=range]{accent-color:var(--ink)}
 .guide .step ul{margin:6px 0 0;padding-left:18px}
 .kbd{display:inline-block;background:var(--pri);color:#fff;border-radius:6px;padding:1px 7px;font-weight:700;font-size:13px}
 .mk{background:linear-gradient(transparent 55%,#ffe14d 55%)}
+.pjgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.pj{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)}
+.pj.cur{border:2px solid var(--pri)}
+.pj .th2{aspect-ratio:4/5;background:#3a3a3e;cursor:pointer;display:block;width:100%;object-fit:cover;border:0}
+.pj .bd{padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.pj h4{margin:0;font-size:14.5px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj .mt{font-size:12px;color:var(--muted);font-weight:600}
+.pj .bdg{display:inline-block;background:var(--pri2);color:var(--pri);border-radius:6px;padding:1px 6px;font-size:11.5px;font-weight:800;margin-left:4px}
+.pj .acts{display:flex;gap:6px}.pj .acts .btn{flex:1}
 .hunt{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--sh)}
 .hunt-h{font-weight:900;font-size:16px;margin-bottom:10px}.hunt-h span{font-weight:600;font-size:12px;color:var(--muted);margin-left:6px}
 .hunt .row{display:flex;gap:6px;align-items:center}.hunt .row .in{flex:1;min-width:0}.hunt .row .btn{flex:none}
@@ -329,7 +338,7 @@ header{background:rgba(255,255,255,.9)}
   <div class="logo"><i>✦</i><span>백코치 캐러셀<small>쇼핑·정보 캐러셀 메이커</small></span></div>
   <nav class="tabs">
     <button class="tab on" data-v="make">🎨 만들기</button>
-    <button class="tab" data-v="trend">🔥 요즘 뜨는<span class="hm"> 캐러셀</span></button>
+    <button class="tab" data-v="mine">📁 내 작업</button>
     <button class="tab" data-v="guide">📖 사용법</button>
   </nav>
   <div class="sp"></div>
@@ -505,28 +514,11 @@ header{background:rgba(255,255,255,.9)}
  </div>
 </section>
 
-<section class="view" id="v-trend">
-  <h2 class="t">요즘 뜨는 캐러셀</h2>
-  <p class="d">내 인스타·틱톡 계정으로 직접 찾고, 마음에 드는 건 <b>내가 찾은 캐러셀</b>에 모아 두세요. 첫 장 글을 그대로 베끼지 말고 <b>구조</b>(첫 장 후킹 → 장점 → 댓글 유도)만 가져와요.</p>
-
-  <div class="hunt">
-   <div class="hunt-h">🔎 내 계정으로 직접 찾기 <span>내 인스타·틱톡 로그인 그대로 새 창으로 열려요</span></div>
-   <div class="row hunt-q"><input class="in" id="huntQ" placeholder="키워드 예: 영양제, 살림템, 다이어트" maxlength="30"><button class="btn sm dark" id="huntIg">인스타에서 찾기</button><button class="btn sm" id="huntTt">틱톡에서 찾기</button></div>
-   <div class="chips" id="huntTags" style="margin-top:8px"></div>
-   <div class="tip">여러 장짜리(캐러셀) 중 <b>댓글·좋아요가 많은 것</b>을 골라요. 게시물 링크를 복사해서(인스타: ⋯ → 링크 복사 / 틱톡: 공유 → 링크 복사) 아래에 저장해요.</div>
-  </div>
-
-  <div class="hunt">
-   <div class="hunt-h">⭐ 내가 찾은 캐러셀 <span>이 기기에만 저장돼요</span></div>
-   <div class="row"><input class="in" id="myUrl" placeholder="게시물 링크 붙여넣기 (인스타·틱톡)" inputmode="url"><button class="btn sm dark" id="myAdd">저장</button></div>
-   <input class="in" id="myMemo" placeholder="메모 (선택) 예: 첫 장 '장나라가 먹는 이것' · 댓글 2천" maxlength="80" style="margin-top:6px">
-   <div class="list" id="myList" style="margin-top:12px"></div>
-  </div>
-
-  <h3 class="t3" id="trendDesc">백코치가 고른 캐러셀</h3>
-  <div class="pats" id="pats"></div>
-  <div class="chips" id="trendFilter" style="margin-bottom:12px"></div>
-  <div class="list" id="trendList"></div>
+<section class="view" id="v-mine">
+  <h2 class="t">내 작업</h2>
+  <p class="d">만든 캐러셀이 여기에 <b>자동으로</b> 모여요. 누르면 이어서 고칠 수 있어요. 이 기기·이 브라우저에만 저장돼요. (인터넷 사용 기록을 지우면 같이 지워져요)</p>
+  <button class="btn dark" id="pjNew" style="margin-bottom:14px">+ 새로 만들기</button>
+  <div class="pjgrid" id="pjGrid"></div>
 </section>
 
 <section class="view" id="v-guide">
@@ -609,7 +601,7 @@ header{background:rgba(255,255,255,.9)}
         <li><b class="nb">3</b> 캡션과 해시태그가 자동으로 써져 있어요. 여기서 바로 고쳐도 돼요.</li>
         <li><b class="nb">4</b> <span class="kbd">캡션 복사</span> → 인스타 게시물 올릴 때 문구 칸에 붙여 넣으면 끝!</li>
       </ol>
-      <p class="tipbox">만들던 건 이 기기에 자동 저장돼요. 창을 닫았다 열어도 그대로예요. 새로 시작하려면 오른쪽 위 <b>새로 만들기</b>.</p></div>
+      <p class="tipbox">만들던 건 이 기기에 자동 저장돼요. 창을 닫았다 열어도 그대로예요. 오른쪽 위 <b>새로 만들기</b>를 눌러도 하던 건 지워지지 않고 위쪽 <span class="kbd">📁 내 작업</span>에 남아요. 거기서 누르면 다시 열어서 고칠 수 있어요.</p></div>
 
     <div class="step"><h3>꼭 지켜 주세요</h3>
       <ul><li>남의 사진·방송 캡처를 쓰면 <b>사진 출처</b>를 적어 주세요. (<span class="kbd">4 디자인</span> → 더 꾸미기)</li>
@@ -697,7 +689,6 @@ header{background:rgba(255,255,255,.9)}
 </div></div>
 
 <div class="toast" id="toast"></div>
-<script src="trends.js?v=20261214b"></script>
 <script>
 (()=>{
 'use strict';
@@ -770,7 +761,29 @@ const DB=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=indexe
  const run=(st,mode,fn)=>open().then(d=>new Promise((res,rej)=>{const t=d.transaction(st,mode);const q=fn(t.objectStore(st));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);}));
  return{get:(s,k)=>run(s,'readonly',o=>o.get(k)),put:(s,k,v)=>run(s,'readwrite',o=>o.put(v,k)),del:(s,k)=>run(s,'readwrite',o=>o.delete(k)),clear:s=>run(s,'readwrite',o=>o.clear())};})();
 let saveT;
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>{DB.put('kv','state',JSON.parse(JSON.stringify(S,(k,v)=>k.startsWith('_')?undefined:v))).catch(()=>{});},500);}
+const snap=()=>JSON.parse(JSON.stringify(S,(k,v)=>k.startsWith('_')?undefined:v));
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{DB.put('kv','state',snap()).catch(()=>{});},500);pjSave();}
+/* 내 작업 목록 */
+let PJL=null,pjT;
+async function pjList(){if(!PJL){PJL=(await DB.get('kv','projList').catch(()=>null))||[];}return PJL;}
+const hasContent=()=>!!((S.topic||'').trim()||(S.points||'').trim()||(S.photos||[]).length||S.slides.some(s=>s.edited));
+async function pjSaveNow(){clearTimeout(pjT);if(!S.pid||!hasContent())return;const L=await pjList();await DB.put('kv','proj:'+S.pid,snap());
+ let thumb='';try{const c=document.querySelector('#strip canvas');if(c){const o=document.createElement('canvas');o.width=216;o.height=270;o.getContext('2d').drawImage(c,0,0,216,270);thumb=o.toDataURL('image/jpeg',.7);}}catch(e){}
+ const title=(S.topic||'').trim()||plain(S.slides[0]?.text||'').split('\n').map(x=>x.trim()).filter(Boolean).join(' ')||'제목 없음';
+ const i=L.findIndex(x=>x.id===S.pid);const old=i>=0?L[i]:null;if(i>=0)L.splice(i,1);L.unshift({id:S.pid,title,at:Date.now(),n:S.slides.length,thumb:thumb||old?.thumb||''});
+ await DB.put('kv','projList',L);if($('#v-mine')?.classList.contains('on'))drawProj();}
+function pjSave(){clearTimeout(pjT);pjT=setTimeout(()=>pjSaveNow().catch(()=>{}),1500);}
+async function loadState(st){IM.forEach(v=>URL.revokeObjectURL(v.url));IM.clear();S={...defState(),...st};if(!STYLES[S.style])S.style='bc';
+ for(const id of S.photos){const b=await DB.get('img',id);if(b)await loadImg(id,b);}S.photos=S.photos.filter(id=>IM.has(id));S.slides.forEach(ensureCells);}
+async function pjOpen(id){if(id===S.pid){show('make');return;}await pjSaveNow().catch(()=>{});const st=await DB.get('kv','proj:'+id);if(!st){toast('불러오지 못했어요');return;}
+ await loadState(st);S.pid=id;S.cur=0;syncTop();showPane(S.pane&&S.pane!=='c'?S.pane:'e');save();renderAll();show('make');toast('불러왔어요. 이어서 고치면 돼요');}
+async function pjDel(id){if(id===S.pid)return;if(!confirm('이 캐러셀을 지울까요?\n지우면 되돌릴 수 없어요.'))return;const L=await pjList();const st=await DB.get('kv','proj:'+id);
+ const i=L.findIndex(x=>x.id===id);if(i>=0)L.splice(i,1);await DB.del('kv','proj:'+id);await DB.put('kv','projList',L);
+ const used=new Set(S.photos);for(const m of L){const o=await DB.get('kv','proj:'+m.id);(o?.photos||[]).forEach(x=>used.add(x));}
+ for(const ph of (st?.photos||[]))if(!used.has(ph))await DB.del('img',ph).catch(()=>{});drawProj();toast('지웠어요');}
+async function drawProj(){const L=await pjList();const g=$('#pjGrid');const fmt=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;};
+ g.innerHTML=L.length?L.map(x=>`<div class="pj${x.id===S.pid?' cur':''}">${x.thumb?`<img class="th2" src="${x.thumb}" data-pjopen="${x.id}" alt="">`:`<div class="th2" data-pjopen="${x.id}"></div>`}<div class="bd"><h4>${esc(x.title)}</h4><div class="mt">${fmt(x.at)} · ${x.n}장${x.id===S.pid?'<span class="bdg">지금 작업 중</span>':''}</div><div class="acts"><button class="btn sm dark" data-pjopen="${x.id}">${x.id===S.pid?'계속 만들기':'열기'}</button>${x.id===S.pid?'':`<button class="btn sm ghost" data-pjdel="${x.id}">삭제</button>`}</div></div></div>`).join(''):'<p class="d">아직 없어요. 만들기에서 상품 이름이나 소구점을 적으면 여기에 자동으로 생겨요.</p>';
+ g.querySelectorAll('[data-pjopen]').forEach(b=>b.onclick=()=>pjOpen(b.dataset.pjopen));g.querySelectorAll('[data-pjdel]').forEach(b=>b.onclick=()=>pjDel(b.dataset.pjdel));}
 
 /* ---------------- 글 채우기 ---------------- */
 function jong(w){const c=(w||'').trim().slice(-1).charCodeAt(0)-0xAC00;if(c<0||c>11171)return 0;const j=c%28;return j===0?0:(j===8?2:1);}
@@ -1102,13 +1115,14 @@ function bind(){
  $('#copyCap').onclick=async()=>{const t=$('#cap').value;try{await navigator.clipboard.writeText(t);}catch(e){$('#cap').select();document.execCommand('copy');}toast('캡션을 복사했어요. 인스타 글쓰기에 붙여 넣으세요');};
  $('#saveZip').onclick=saveZip;$('#saveEach').onclick=saveEach;
  if(navigator.canShare&&/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){$('#saveShare').style.display='';$('#saveShare').onclick=saveShare;$('#saveZip').classList.remove('dark');$('#saveZip').style.marginTop='8px';}
- const reset=async()=>{if(!confirm('지금 작업을 지우고 새로 만들까요?\n(디자인·계정 설정은 그대로 남아요)'))return;const keep={style:S.style,font:S.font,hl:S.hl,hl2:S.hl2,dim:S.dim,bg:S.bg,ad:S.ad,num:S.num,handle:S.handle,cat:S.cat,keyword:S.keyword};S={...defState(),...keep};IM.forEach(v=>URL.revokeObjectURL(v.url));IM.clear();await DB.clear('img').catch(()=>{});autoFill(true);syncTop();showPane('c');save();renderAll();show('make');toast('새 캐러셀을 시작해요');};
+ const reset=async()=>{await pjSaveNow().catch(()=>{});const keep={style:S.style,font:S.font,hl:S.hl,hl2:S.hl2,dim:S.dim,bg:S.bg,ad:S.ad,num:S.num,handle:S.handle,cat:S.cat,keyword:S.keyword};S={...defState(),...keep,pid:'j'+uid()};IM.forEach(v=>URL.revokeObjectURL(v.url));IM.clear();autoFill(true);syncTop();showPane('c');save();renderAll();show('make');toast('새 캐러셀을 시작해요. 하던 건 📁 내 작업에 있어요');};
+ $('#pjNew').onclick=reset;
  $('#newBtn').onclick=reset;$('#newBtn2').onclick=reset;
  bindAi();bindCanvas();
 }
-function openSave(){const n=S.slides.length;$('#saveInfo').textContent=`${n}장을 1080×1350 (인스타 4:5) PNG로 저장해요.`;updCap();openModal('#mSave');}
+function openSave(){const n=S.slides.length;$('#saveInfo').textContent=`${n}장을 1080×1350 (인스타 4:5) PNG로 저장해요. 이 캐러셀은 📁 내 작업에도 남아요.`;pjSaveNow().catch(()=>{});updCap();openModal('#mSave');}
 function move(d){const i=S.cur,j=i+d;if(j<0||j>=S.slides.length)return;[S.slides[i],S.slides[j]]=[S.slides[j],S.slides[i]];S.cur=j;save();renderAll();}
-function show(v){$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));window.scrollTo(0,0);}
+function show(v){if(v==='mine'){pjSaveNow().catch(()=>{}).then(drawProj);}$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));window.scrollTo(0,0);}
 
 /* ---------------- AI 사진 (레퍼런스 기반) ---------------- */
 const AI={open:false,si:0,mode:'same',ref:null,way:localStorage.getItem('bcAiWay')||'gpt',busy:false};
@@ -1278,42 +1292,14 @@ async function zip(files){const enc=new TextEncoder();const parts=[],cen=[];let 
  const cs=cen.reduce((a,b)=>a+(b.byteLength||b.length),0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
  return new Blob([...parts,...cen,e.buffer],{type:'application/zip'});}
 
-/* ---------------- 요즘 뜨는 캐러셀 ---------------- */
-function buildTrends(){const T=window.TRENDS||{items:[],patterns:[]};
- if(T.updated)$('#trendDesc').insertAdjacentHTML('beforeend',` <span style="color:var(--sub);font-weight:600;font-size:13px">· ${T.updated} 기준</span>`);
- bindHunt();
- $('#pats').innerHTML=(T.patterns||[]).map(p=>`<div class="pat"><b>${esc(p.t)}</b>${esc(p.d)}</div>`).join('');
- let f='all';const fl=$('#trendFilter');const opts=[['all','전체'],['ig','인스타'],['tt','틱톡']];
- const draw=()=>{fl.innerHTML='';opts.forEach(([k,n])=>{const b=document.createElement('button');b.className='chip'+(f===k?' on':'');b.textContent=n;b.onclick=()=>{f=k;draw();};fl.appendChild(b);});
-  const items=(T.items||[]).filter(x=>f==='all'||x.pf===f);
-  $('#trendList').innerHTML=items.length?items.map((x,i)=>`<div class="ref"><div class="top"><span class="rk">${x.rank||i+1}</span><span>@${esc(x.acc||'')}</span><span>${esc(x.date||'')}</span><span class="pf ${x.pf}">${x.pf==='ig'?'인스타':'틱톡'}</span></div>
-   <h4>${esc(x.topic||'')}</h4>${x.hook?`<div class="hook">“${esc(x.hook)}”</div>`:''}<div class="meta">${x.likes?'좋아요 '+esc(x.likes):''}${x.comments?' · 댓글 '+esc(x.comments):''}${x.slides?' · '+esc(x.slides)+'장':''}</div>${x.flag?`<div class="flag">${esc(x.flag)}</div>`:''}
-   <div class="acts"><a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener">게시물 열어보기 ↗</a><button class="btn sm dark" data-useref="${esc(x.url)}">레퍼런스로 쓰기</button></div></div>`).join(''):'<p class="d">아직 목록이 없어요.</p>';bindUseRef($('#trendList'));};
- draw();}
-const HUNT_TAGS=['쿠팡추천','살림템','주방템','자취템','육아템','영양제','다이어트','뷰티템','다이소','캠핑템'];
-function useRef(url){S.refUrl=url;$('#refUrl').value=url;$('#moreIn').open=true;save();show('make');showPane('c');toast('레퍼런스 링크를 넣었어요. ChatGPT로 글 쓰기를 누르면 이 말투를 따라 써요');setTimeout(()=>$('#refUrl').scrollIntoView({behavior:'smooth',block:'center'}),150);}
-function bindUseRef(root){root.querySelectorAll('[data-useref]').forEach(b=>b.onclick=()=>useRef(b.dataset.useref));}
-const myGet=()=>{try{return JSON.parse(localStorage.getItem('bcMyRefs')||'[]');}catch(e){return [];}};
-function drawMine(){const L=myGet();$('#myList').innerHTML=L.length?L.map((x,i)=>`<div class="ref"><div class="top"><span class="pf ${x.pf}">${x.pf==='tt'?'틱톡':'인스타'}</span><span>${esc(x.at||'')} 저장</span></div>${x.memo?`<div class="memo">${esc(x.memo)}</div>`:''}<div class="acts"><a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener">열어보기 ↗</a><button class="btn sm dark" data-useref="${esc(x.url)}">레퍼런스로 쓰기</button><button class="btn sm ghost" data-mydel="${i}">삭제</button></div></div>`).join(''):'<p class="d" style="margin:0">아직 없어요. 위에서 찾은 게시물 링크를 붙여 넣고 저장해 보세요.</p>';
- bindUseRef($('#myList'));$('#myList').querySelectorAll('[data-mydel]').forEach(b=>b.onclick=()=>{if(!confirm('이 캐러셀을 목록에서 지울까요?'))return;const L=myGet();L.splice(+b.dataset.mydel,1);localStorage.setItem('bcMyRefs',JSON.stringify(L));drawMine();});}
-function bindHunt(){const q=()=>$('#huntQ').value.trim();
- $('#huntTags').innerHTML=HUNT_TAGS.map(t=>`<button class="chip" data-t="${t}">#${t}</button>`).join('');
- $('#huntTags').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('#huntQ').value=b.dataset.t;$$('#huntTags .chip').forEach(c=>c.classList.toggle('on',c===b));});
- $('#huntIg').onclick=()=>{const k=q();window.open(k?'https://www.instagram.com/explore/search/keyword/?q='+encodeURIComponent(k):'https://www.instagram.com/explore/','_blank','noopener');};
- $('#huntTt').onclick=()=>{const k=q();window.open(k?'https://www.tiktok.com/search?q='+encodeURIComponent(k):'https://www.tiktok.com/explore','_blank','noopener');};
- $('#myAdd').onclick=()=>{let u=$('#myUrl').value.trim();const m=u.match(/https?:\/\/\S+/);if(!m){toast('게시물 링크를 붙여 넣어 주세요');$('#myUrl').focus();return;}u=m[0];
-  const L=myGet();if(L.some(x=>x.url===u)){toast('이미 저장한 링크예요');return;}const d=new Date();
-  L.unshift({url:u,memo:$('#myMemo').value.trim(),pf:/tiktok\.com/.test(u)?'tt':'ig',at:`${d.getMonth()+1}/${d.getDate()}`});localStorage.setItem('bcMyRefs',JSON.stringify(L.slice(0,100)));
-  $('#myUrl').value='';$('#myMemo').value='';drawMine();toast('저장했어요');};
- drawMine();}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------------- 시작 ---------------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200);}
 async function init(){
- buildStatic();bind();buildTrends();
+ buildStatic();bind();
  try{const saved=await DB.get('kv','state');if(saved&&saved.slides){S={...defState(),...saved};if(!STYLES[S.style]){S.style='bc';}if(S.bg==='#6d5cff')S.bg='#3a3a3e';for(const id of S.photos){const b=await DB.get('img',id);if(b)await loadImg(id,b);}S.photos=S.photos.filter(id=>IM.has(id));}else autoFill(true);}catch(e){autoFill(true);}
- S.slides.forEach(ensureCells);syncTop();showPane(S.pane||'c');renderAll();
+ S.slides.forEach(ensureCells);if(!S.pid){S.pid='j'+uid();save();}syncTop();showPane(S.pane||'c');renderAll();setTimeout(()=>pjSaveNow().catch(()=>{}),1200);
  document.fonts&&document.fonts.addEventListener('loadingdone',()=>{renderMain();renderThumbs();renderStyles();});
 }
 init();
