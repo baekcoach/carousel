@@ -452,6 +452,7 @@ header{background:rgba(255,255,255,.9)}
     <span class="gap"></span>
     <span class="lbl">크기</span>
     <span class="sizer"><button id="szM">−</button><span id="sizeV">100%</span><button id="szP">+</button></span>
+    <button class="btn sm" id="sizeAll" title="첫 장(표지)은 빼고 적용돼요">2장부터 모두 이 크기로</button>
    </div>
    <div class="tools posrow">
     <span class="lbl">글씨 위치</span>
@@ -544,7 +545,7 @@ header{background:rgba(255,255,255,.9)}
         <li><b class="nb">1</b> 이 장의 글이에요. 바로 지우고 고쳐 쓰면 돼요. <b>엔터 친 곳에서만 줄이 바뀌어요.</b> (글이 길면 글씨가 알아서 조금 작아져요)</li>
         <li><b class="nb">★</b> <b>첫 장</b>은 <b>윗줄</b> 칸과 <b>큰 제목</b> 칸이 따로 있어요. 윗줄(방송 자막 디자인에선 검정 박스)을 지웠다가 다시 쓰면 그대로 돌아와요.</li>
         <li><b class="nb">2</b> 강조하고 싶은 글자를 마우스로 <b>드래그해서 고른 뒤</b> <span class="kbd">노랑 강조</span>를 눌러요. 옆 🎨로 색을 바꿔요.</li>
-        <li><b class="nb">3</b> <b>크기</b> <span class="kbd">−</span> <span class="kbd">+</span>로 글씨 크기를 바꿔요.</li>
+        <li><b class="nb">3</b> <b>크기</b> <span class="kbd">−</span> <span class="kbd">+</span>로 글씨 크기를 바꿔요. 옆의 <span class="kbd">2장부터 모두 이 크기로</span>를 누르면 2장~마지막 장이 같은 크기가 돼요. (첫 장은 그대로)</li>
         <li><b class="nb">4</b> <b>글씨 위치</b>: 막대를 밀거나 <b>숫자(%)</b>를 적어요. 위·아래 80이면 위에서 80% 지점(아래쪽)이에요. 미리보기에서 글씨를 끌어도 돼요.</li>
         <li><b class="nb">5</b> 위치를 정했으면 <span class="kbd">2장부터 모두 이 위치로</span>를 눌러요. 2장~마지막 장 글씨 위치가 <b>똑같이</b> 맞춰져요. (첫 장은 그대로)</li>
       </ol></div>
@@ -964,7 +965,7 @@ function showPane(k){S.pane=k;$$('.steps button').forEach(b=>b.classList.toggle(
 function syncEditor(){
  const s=S.slides[S.cur];ensureCells(s);if(S.cell>=cellCount(s))S.cell=0;
  const r=role(S.cur);$('#edTitle').textContent=`${S.cur+1}번째 장`;$('#edRole').textContent=r==='hooks'?'첫 장 · 후킹':r==='ctas'?'마지막 장 · 댓글 유도':'내용';
- {const cv=S.cur===0;$('#leadBox').style.display=cv?'block':'none';const sp=cv?splitCover(s.text):{lead:'',title:s.text};if(document.activeElement!==$('#txt'))$('#txt').value=sp.title;if(cv&&document.activeElement!==$('#leadIn'))$('#leadIn').value=sp.lead;
+ {const cv=S.cur===0;$('#leadBox').style.display=cv?'block':'none';$('#sizeAll').style.display=cv?'none':'';$('#posAll').style.display=cv?'none':'';const sp=cv?splitCover(s.text):{lead:'',title:s.text};if(document.activeElement!==$('#txt'))$('#txt').value=sp.title;if(cv&&document.activeElement!==$('#leadIn'))$('#leadIn').value=sp.lead;
   $('#leadHint').textContent=STYLES[S.style]?.cover?.leadBox?'큰 제목 위 검정 박스에 들어가요 · 비우면 박스도 없어져요':'큰 제목 위에 작게 들어가요 · 비우면 없어져요';}
  $('#sizeV').textContent=Math.round((s.size||1)*100)+'%';
  {const c0=curCenter(s);if(document.activeElement!==$('#posY'))$('#posY').value=Math.round(c0.cy*100);if(document.activeElement!==$('#posX'))$('#posX').value=Math.round(c0.cx*100);}
@@ -1012,6 +1013,7 @@ function bind(){
  $('#nextTxt').onclick=()=>{nextText(S.slides[S.cur],S.cur);$('#txt').blur();$('#leadIn').blur();save();renderAll();syncEditor();};
  const sz=d=>{const s=S.slides[S.cur];s.size=clamp(Math.round(((s.size||1)+d)*100)/100,.6,1.6);save();syncEditor();renderMain();renderThumbs();};
  $('#szM').onclick=()=>sz(-.1);$('#szP').onclick=()=>sz(.1);
+ $('#sizeAll').onclick=()=>{const v=S.slides[S.cur].size||1;S.slides.forEach((s,i)=>{if(i>0)s.size=v;});save();renderAll();toast(`2장부터 모두 글씨 크기 ${Math.round(v*100)}%로 맞췄어요`);};
  const posSet=(src)=>{const s=S.slides[S.cur];if(src==='n'){$('#posY').value=$('#posYn').value;$('#posX').value=$('#posXn').value;}s.free={cx:clamp($('#posX').value/100,.1,.9),cy:clamp($('#posY').value/100,.06,.94)};if(src!=='n'){$('#posYn').value=Math.round(s.free.cy*100);$('#posXn').value=Math.round(s.free.cx*100);}renderMain();renderThumbs();save();};
  $('#posY').oninput=()=>posSet();$('#posX').oninput=()=>posSet();
  ['#posYn','#posXn'].forEach(id=>{$(id).addEventListener('input',()=>{if($(id).value!=='')posSet('n');});$(id).addEventListener('change',()=>{const e=$(id);e.value=clamp(+e.value||50,+e.min,+e.max);posSet('n');});});
