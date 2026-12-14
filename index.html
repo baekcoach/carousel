@@ -364,6 +364,7 @@ header{background:rgba(255,255,255,.9)}
 
     <div class="gflow">
      <div class="gf-h">✨ ChatGPT로 글 쓰기 <span>무료 · 키 없이</span></div>
+     <div class="tip" style="margin:2px 0 0">끝까지 궁금하게, 상품 이름 대신 <b>'이것'</b>으로 쓰도록 부탁해요.</div>
      <div class="gf-st"><b>1</b><span>누르면 ChatGPT가 열려요. 부탁할 글이 <b>이미 들어가 있으니 보내기(↑)</b>만 누르세요.<br><small>입력칸이 비어 있으면 붙여넣기(Ctrl+V / ⌘V) 하세요. 복사돼 있어요.</small></span></div>
      <button class="btn big dark" id="wGpt" style="width:100%">ChatGPT 열어서 글 쓰기</button>
      <div class="gf-st"><b>2</b><span>ChatGPT 답 아래 <b>📋 복사</b>를 눌러 답 전체를 복사하고, 아래 칸에 붙여 넣어요.</span></div>
@@ -786,7 +787,7 @@ function writePrompt(){const P=parsePoints(),n=S.slides.length,kw=S.keyword.trim
  if(S.price1.trim()||S.price2.trim())t+=`- 가격: ${S.price1.trim()||'?'} → ${S.price2.trim()||'?'}\n`;
  if(S.refUrl.trim())t+=`- 레퍼런스 링크: ${S.refUrl.trim()}\n  (열어서 후킹 방식·장 구성·말투를 참고해 줘. 내용은 베끼지 말고 우리 상품으로 바꿔서)\n`;
  if(S.refText.trim())t+=`- 레퍼런스 글 (구성·말투만 참고):\n"""\n${S.refText.trim().slice(0,1500)}\n"""\n`;
- t+=`\n규칙:\n- 1장: 스크롤을 멈추게 하는 후킹. 짧은 윗줄 1줄, 빈 줄, 그 아래 큰 제목 2줄\n- 2~${n-1}장: 소구점을 한 장에 하나씩. 2~4줄, 한 줄은 16자 안팎으로 짧게\n- ${n}장: 댓글에 '${kw}' 남기면 정보를 DM으로 보내준다는 마무리\n- 장마다 가장 중요한 말 한 곳만 [대괄호]로 감싸기\n- 말투는 친구한테 말하듯 자연스러운 존댓말\n- 확인 안 된 효능·수치·후기는 지어내지 말기\n- 이모지는 마지막 장에만 1개까지\n\n아래 형식 그대로만 답해 줘 (설명 없이):\n1장:\n(글)\n2장:\n(글)\n…\n${n}장:\n(글)`;
+ t+=`\n가장 중요한 규칙 (궁금하게 만들기):\n- 끝까지 궁금하게 만들어야 해. 글 어디에도 상품 이름·브랜드를 쓰지 말고, 상품은 '이것' 또는 '이거'로 불러 줘\n  예: "장나라가 매일 챙기는 [이것]", "하루 4방울이면 끝나는 [이것]"\n- 영양제·건강식품·식재료·음식이면 '영양제', '콜라겐', '버섯'처럼 종류 이름도 쓰지 말고 '이것'으로 바꿔 줘 (소구점에 종류 이름이 있어도 바꿔서)\n- 마지막 장도 "'${kw}' 남겨주시면 [이것] 정보 보내드릴게요"처럼 '이것'으로\n\n규칙:\n- 1장: 스크롤을 멈추게 하는 후킹. 짧은 윗줄 1줄, 빈 줄, 그 아래 큰 제목 2줄\n- 2~${n-1}장: 소구점을 한 장에 하나씩. 2~4줄, 한 줄은 16자 안팎으로 짧게\n- ${n}장: 댓글에 '${kw}' 남기면 정보를 DM으로 보내준다는 마무리\n- 장마다 가장 중요한 말 한 곳만 [대괄호]로 감싸기\n- 말투는 친구한테 말하듯 자연스러운 존댓말\n- 확인 안 된 효능·수치·후기는 지어내지 말기\n- 이모지는 마지막 장에만 1개까지\n\n아래 형식 그대로만 답해 줘 (설명 없이):\n1장:\n(글)\n2장:\n(글)\n…\n${n}장:\n(글)`;
  return t;}
 function mdClean(t){return String(t).replace(/\r/g,'').split('\n').filter(l=>!/^\s*```/.test(l)).map(l=>l.replace(/\\([\[\]{}()*_#\-.!~`>+|])/g,'$1').replace(/(\\|\s{2,})\s*$/,'').replace(/\s+$/,'')).join('\n');}
 function parseSlides(raw){const lines=mdClean(raw).split('\n');const out=[];let cur=null;
