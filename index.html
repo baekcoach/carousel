@@ -788,7 +788,8 @@ function writePrompt(){const P=parsePoints(),n=S.slides.length,kw=S.keyword.trim
  if(S.refText.trim())t+=`- 레퍼런스 글 (구성·말투만 참고):\n"""\n${S.refText.trim().slice(0,1500)}\n"""\n`;
  t+=`\n규칙:\n- 1장: 스크롤을 멈추게 하는 후킹. 짧은 윗줄 1줄, 빈 줄, 그 아래 큰 제목 2줄\n- 2~${n-1}장: 소구점을 한 장에 하나씩. 2~4줄, 한 줄은 16자 안팎으로 짧게\n- ${n}장: 댓글에 '${kw}' 남기면 정보를 DM으로 보내준다는 마무리\n- 장마다 가장 중요한 말 한 곳만 [대괄호]로 감싸기\n- 말투는 친구한테 말하듯 자연스러운 존댓말\n- 확인 안 된 효능·수치·후기는 지어내지 말기\n- 이모지는 마지막 장에만 1개까지\n\n아래 형식 그대로만 답해 줘 (설명 없이):\n1장:\n(글)\n2장:\n(글)\n…\n${n}장:\n(글)`;
  return t;}
-function parseSlides(raw){const lines=raw.replace(/\r/g,'').split('\n');const out=[];let cur=null;
+function mdClean(t){return String(t).replace(/\r/g,'').split('\n').filter(l=>!/^\s*```/.test(l)).map(l=>l.replace(/\\([\[\]{}()*_#\-.!~`>+|])/g,'$1').replace(/(\\|\s{2,})\s*$/,'').replace(/\s+$/,'')).join('\n');}
+function parseSlides(raw){const lines=mdClean(raw).split('\n');const out=[];let cur=null;
  const re=/^\s*(?:#+\s*)?(?:\*\*)?\s*\[?\s*(\d{1,2})\s*(?:장|번|p|P|페이지|슬라이드)\s*\]?\s*(?:\*\*)?\s*[:：.)\-]?\s*(?:\*\*)?\s*(.*)$/;
  for(const ln of lines){const m=ln.match(re);if(m&&+m[1]>=1&&+m[1]<=10){cur={n:+m[1],t:[]};out.push(cur);if(m[2].trim())cur.t.push(m[2]);}else if(cur)cur.t.push(ln);}
  return out.map(x=>x.t.join('\n').replace(/\*\*/g,'').replace(/^\s*\n+|\n+\s*$/g,'').replace(/\n{3,}/g,'\n\n').replace(/^\((.*)\)$/s,'$1')).filter(t=>t.trim());}
@@ -1046,6 +1047,7 @@ function bind(){
  $('#font').onchange=e=>{S.font=e.target.value;save();renderAll();};
  $('#dim').oninput=e=>{S.dim=+e.target.value;$('#dimV').textContent=S.dim+'%';save();renderMain();renderThumbs();renderStyles();};
  [['#optAd','ad'],['#optAi','aiNote'],['#optNum','num']].forEach(([id,k])=>$(id).onchange=e=>{S[k]=e.target.checked;save();renderAll();});
+ ['#txt','#leadIn'].forEach(id=>$(id).addEventListener('paste',e=>{const t=e.clipboardData?.getData('text/plain');if(!t||!/\\\s*(\n|$)|\\[\[\]{}]/.test(t))return;e.preventDefault();const el=e.target,c=mdClean(t),a=el.selectionStart,b=el.selectionEnd;el.value=el.value.slice(0,a)+c+el.value.slice(b);el.setSelectionRange(a+c.length,a+c.length);el.dispatchEvent(new Event('input'));}));
  $('#txt').addEventListener('input',e=>{const s=S.slides[S.cur];s.text=S.cur===0?joinCover($('#leadIn').value,e.target.value):e.target.value;s.edited=true;save();renderMain();renderThumbs();if(S.cur===0)renderStyles();});
  $('#leadIn').addEventListener('input',e=>{const s=S.slides[S.cur];if(S.cur!==0)return;s.text=joinCover(e.target.value,$('#txt').value);s.edited=true;save();renderMain();renderThumbs();renderStyles();});
  $('#mkHl').onclick=()=>wrapSel('[',']');
