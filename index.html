@@ -42,8 +42,11 @@ main{max-width:1280px;margin:0 auto;padding:18px}
 /* 만들기 */
 .make{display:grid;grid-template-columns:380px minmax(0,1fr);grid-template-areas:"panel stage" "panel editor";gap:16px 22px;align-items:start}
 .panel{grid-area:panel;position:sticky;top:72px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;min-width:0}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);background:#faf9fe}
-.steps button{border:0;background:none;padding:14px 6px 12px;font-weight:800;font-size:15px;color:#9a9aa3;border-bottom:3px solid transparent;display:flex;align-items:center;justify-content:center;gap:7px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:#faf9fe}
+.steps button{border:0;background:none;padding:14px 2px 12px;font-weight:800;font-size:14px;color:#9a9aa3;border-bottom:3px solid transparent;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;letter-spacing:-.3px}
+.make.s1 .editor{display:none}
+.s1intro{background:#f4f1ff;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55;color:#4a3fb0;margin-bottom:14px}
+.s2intro{background:#fff8d6;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55;color:#6b5400;margin-bottom:12px}
 .steps button b{width:22px;height:22px;border-radius:50%;background:#d9d9df;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
 .steps button.on{color:var(--ink);border-bottom-color:var(--ink);background:#fff}
 .steps button.on b{background:var(--pri)}
@@ -179,6 +182,7 @@ p.d{color:var(--sub);margin:0 0 14px;font-size:14px;line-height:1.55}
 @media (min-width:1240px){
   main{max-width:1440px}.hd{max-width:1440px}
   .make{grid-template-columns:340px minmax(0,1fr) 330px;grid-template-areas:"panel stage editor"}
+  .make.s1{grid-template-columns:340px minmax(0,1fr)}
   .editor{position:sticky;top:72px}
   .editor .tools .gap{display:none}
   .edhead .sp{flex-basis:100%;height:0}
@@ -322,12 +326,14 @@ header{background:rgba(255,255,255,.9)}
   <!-- 왼쪽: 단계 -->
   <div class="panel">
    <div class="steps">
-    <button data-t="c" class="on"><b>1</b>✏️ 내용</button>
-    <button data-t="p"><b>2</b>📸 사진</button>
-    <button data-t="d"><b>3</b>🎨 디자인</button>
+    <button data-t="c" class="on"><b>1</b>소구점</button>
+    <button data-t="e"><b>2</b>글 고치기</button>
+    <button data-t="p"><b>3</b>사진</button>
+    <button data-t="d"><b>4</b>디자인</button>
    </div>
 
    <div class="pane on" id="pane-c">
+    <div class="s1intro"><b>먼저 상품 이름과 소구점만 적어요.</b><br>다 적고 아래 <b>✨ 글 만들기</b>를 누르면, 글을 한 장씩 고치는 화면으로 넘어가요.</div>
     <label class="l" for="topic" style="margin-top:0">상품 이름</label>
     <input class="in" id="topic" placeholder="예: 무선 핸디 청소기" maxlength="30">
     <label class="l" for="points">소구점 <span class="lsub">한 줄에 하나씩 · "소구점 - 설명"으로 쓰면 더 좋아요</span></label>
@@ -342,14 +348,18 @@ header{background:rgba(255,255,255,.9)}
      <input class="in" id="refUrl" placeholder="따라 하고 싶은 캐러셀·릴스 링크" inputmode="url">
      <label class="l" for="refText">레퍼런스 글 <span class="lsub">링크 속 글을 복사해 붙여 넣으면 더 정확해요</span></label>
      <textarea class="in" id="refText" rows="3" placeholder="레퍼런스 게시물의 글(장마다 적힌 글이나 캡션)을 붙여 넣어 주세요"></textarea>
-     <div class="tip" style="margin-top:6px">레퍼런스는 아래 <b>AI로 쓰기</b>에서 반영돼요.</div>
+     <div class="tip" style="margin-top:6px">레퍼런스는 2단계 <b>AI로 쓰기</b>에서 반영돼요.</div>
     </details>
-    <div class="row" style="margin-top:14px;align-items:flex-end;gap:12px">
-     <div style="flex:1;min-width:0"><label class="l" for="keyword" style="margin-top:0">댓글 키워드</label><input class="in" id="keyword" placeholder="나도" maxlength="10"></div>
-     <div><label class="l" style="margin-top:0">장수</label><div class="stepper"><button id="cntMinus" aria-label="한 장 줄이기">−</button><output id="cnt">5</output><button id="cntPlus" aria-label="한 장 늘리기">+</button></div></div>
-    </div>
-    <div class="tip">소구점을 적으면 <b>바로 글이 써져요.</b> 소구점 수에 맞춰 장수도 바뀌어요.</div>
-    <button class="btn" id="reroll" style="width:100%;margin-top:10px">↻ 글 다른 버전으로</button>
+    <label class="l" for="keyword">댓글 키워드 <span class="lsub">마지막 장 "'나도' 남겨주세요"에 들어가요</span></label>
+    <input class="in" id="keyword" placeholder="나도" maxlength="10">
+    <button class="btn ghost sm" id="newBtn2" style="width:100%;margin-top:16px">처음부터 새로 만들기</button>
+   </div>
+
+   <div class="pane" id="pane-e">
+    <div class="s2intro"><b>소구점으로 글을 써 놨어요.</b><br>오른쪽 칸에서 한 장씩 고쳐요. 아래 작은 카드를 누르면 그 장으로 가요.</div>
+    <label class="l" style="margin-top:0">장수 <span class="lsub">첫 장 + 소구점마다 1장 + 마지막 장</span></label>
+    <div class="stepper"><button id="cntMinus" aria-label="한 장 줄이기">−</button><output id="cnt">5</output><button id="cntPlus" aria-label="한 장 늘리기">+</button></div>
+    <button class="btn" id="reroll" style="width:100%;margin-top:14px">↻ 글 다른 버전으로</button>
 
     <div class="aiw">
      <div class="aiw-h">🤖 AI로 쓰기 <span>소구점 + 레퍼런스 말투 반영</span></div>
@@ -372,7 +382,7 @@ header{background:rgba(255,255,255,.9)}
      </div>
      <div class="err" id="wErr" style="display:none"></div>
     </div>
-    <button class="btn ghost sm" id="newBtn2" style="width:100%;margin-top:10px">처음부터 새로 만들기</button>
+    <button class="btn ghost sm" id="backS1" style="width:100%;margin-top:10px">← 소구점 고치러 가기</button>
    </div>
 
    <div class="pane" id="pane-p">
@@ -389,9 +399,9 @@ header{background:rgba(255,255,255,.9)}
    <div class="pane" id="pane-d">
     <label class="l">디자인</label>
     <div class="styles" id="styles"></div>
-    <label class="l">강조색 1 <span style="color:var(--sub);font-weight:600">([ ] 글자)</span></label>
+    <label class="l">포인트 색 1 <span style="color:var(--sub);font-weight:600">· 글에서 [ ]로 감싼 글자</span></label>
     <div class="row" id="hls"></div>
-    <label class="l">강조색 2 <span style="color:var(--sub);font-weight:600">({ } 글자)</span></label>
+    <label class="l">포인트 색 2 <span style="color:var(--sub);font-weight:600">· 글에서 { }로 감싼 글자</span></label>
     <div class="row" id="hls2b"></div>
     <details class="more">
      <summary>더 꾸미기 (선택)</summary>
@@ -446,8 +456,9 @@ header{background:rgba(255,255,255,.9)}
    </div>
    <textarea class="in" id="txt" placeholder="이 장에 들어갈 글"></textarea>
    <div class="tools">
-    <span class="hlgrp"><button class="hlbtn" id="mkHl"><i id="hlI"></i><span id="hlN">노랑</span> 강조</button><label class="cpick" title="강조색 바꾸기"><input type="color" id="hlPick">🎨</label></span>
-    <span class="hlgrp"><button class="hlbtn" id="mkHl2"><i id="hl2I"></i><span id="hl2N">빨강</span> 강조</button><label class="cpick" title="강조색 바꾸기"><input type="color" id="hl2Pick">🎨</label></span>
+    <span class="lbl" style="width:100%">포인트 색 칠하기 <span class="lsub">글자를 긁어서 고른 뒤 눌러요</span></span>
+    <span class="hlgrp"><button class="hlbtn" id="mkHl" title="고른 글자를 이 색으로"><i id="hlI"></i>이 색으로<span id="hlN" hidden>노랑</span></button><label class="cpick" title="이 색 바꾸기"><input type="color" id="hlPick">🎨</label></span>
+    <span class="hlgrp"><button class="hlbtn" id="mkHl2" title="고른 글자를 이 색으로"><i id="hl2I"></i>이 색으로<span id="hl2N" hidden>빨강</span></button><label class="cpick" title="이 색 바꾸기"><input type="color" id="hl2Pick">🎨</label></span>
     <button class="btn sm" id="nextTxt">↻ 다른 문구</button>
     <span class="gap"></span>
     <span class="lbl">크기</span>
@@ -467,9 +478,9 @@ header{background:rgba(255,255,255,.9)}
     <span class="lbl">사진</span>
     <div class="seg" id="laySeg"><button data-l="1">1장</button><button data-l="2v">위아래</button><button data-l="2h">좌우</button><button data-l="4">4칸</button></div>
     <span id="zoomBox" class="row" style="gap:6px"><span class="lbl" id="cellLbl">확대</span><input type="range" id="zoom" min="100" max="300" step="5" style="width:110px"><button class="btn sm" id="rmPhoto">사진 빼기</button></span>
-    <span class="tip" id="noPhoto" style="margin:0">2 사진 탭에서 사진을 눌러 넣어요</span>
+    <span class="tip" id="noPhoto" style="margin:0">3 사진 탭에서 사진을 눌러 넣어요</span>
    </div>
-   <div class="tip">글자를 드래그해 고른 뒤 <b>강조</b> 버튼을 누르세요. 🎨로 색을 바꿔요. 첫 장 윗줄은 <b>윗줄 칸</b>에 따로 써요. 다른 장은 한 줄을 비우면 아래가 작은 글씨가 돼요.</div>
+   <div class="tip">포인트 색: 글자를 긁어서 고른 뒤 <b>이 색으로</b>를 누르세요. 🎨로 색을 바꿔요. 첫 장 윗줄은 <b>윗줄 칸</b>에 따로 써요. 다른 장은 한 줄을 비우면 아래가 작은 글씨가 돼요.</div>
   </div>
  </div>
 </section>
@@ -489,21 +500,21 @@ header{background:rgba(255,255,255,.9)}
     <div class="gtoc"><a href="#g1">① 글 쓰기</a><a href="#g2">② AI로 글 쓰기</a><a href="#g3">③ 사진 넣기</a><a href="#g4">④ AI로 사진</a><a href="#g5">⑤ 디자인</a><a href="#g6">⑥ 한 장씩 고치기</a><a href="#g7">⑦ 저장·올리기</a></div>
 
     <div class="step" id="g1"><h3>① 글 쓰기: 상품 이름 + 소구점</h3>
-      <p class="where">위쪽 <span class="kbd">🎨 만들기</span> → 왼쪽 <span class="kbd">1 ✏️ 내용</span></p>
-      <img src="guide-1.jpg" alt="글 쓰기 화면" loading="lazy">
+      <p class="where">위쪽 <span class="kbd">🎨 만들기</span> → 왼쪽 <span class="kbd">1 소구점</span></p>
+      <img src="guide-1.jpg?v=3" alt="글 쓰기 화면" loading="lazy">
       <ol>
         <li><b class="nb">1</b> <b>상품 이름</b> 칸에 상품 이름을 적어요. 예: 무선 핸디 청소기</li>
         <li><b class="nb">2</b> <b>소구점</b> 칸에 장점을 <b>한 줄에 하나씩</b> 적어요. <br><span class="ex">흡입력이 세요 - 카펫 먼지까지 싹</span> 처럼 <b>"장점 - 설명"</b>으로 쓰면 설명이 그 장 글이 돼요.</li>
-        <li><b class="nb">3</b> 장수는 소구점 수에 맞춰 <b>알아서</b> 정해져요. (첫 장 + 소구점마다 1장 + 마지막 장) 바꾸고 싶으면 <span class="kbd">−</span> <span class="kbd">+</span></li>
-        <li><b class="nb">4</b> 글이 마음에 안 들면 <span class="kbd">↻ 글 다른 버전으로</span>를 누를 때마다 다른 문구로 바뀌어요.</li>
+        <li><b class="nb">3</b> 다 적었으면 아래 <span class="kbd">✨ 글 만들기 →</span>를 눌러요. <b>2 글 고치기</b> 단계로 넘어가요.</li>
+        <li><b class="nb">4</b> 2단계에서 오른쪽 칸에 글이 보여요. 장수는 소구점 수에 맞춰 <b>알아서</b> 정해져요. (첫 장 + 소구점마다 1장 + 마지막 장) 바꾸고 싶으면 <span class="kbd">−</span> <span class="kbd">+</span>, 문구가 마음에 안 들면 <span class="kbd">↻ 글 다른 버전으로</span>를 눌러요.</li>
       </ol>
-      <p class="tipbox">적는 순간 가운데 미리보기에 바로 글이 들어가요. 첫 장은 후킹, 마지막 장은 "'나도' 남겨주시면 정보 보내드려요"로 자동으로 써져요.</p></div>
+      <p class="tipbox">1단계에선 소구점만 적어요. 글을 한 장씩 고치는 칸은 2단계부터 나와요. 첫 장은 후킹, 마지막 장은 "'나도' 남겨주시면 정보 보내드려요"로 자동으로 써져요.</p></div>
 
     <div class="step" id="g2"><h3>② AI로 글 쓰기 (레퍼런스 말투 따라 하기)</h3>
-      <p class="where">따라 하고 싶은 캐러셀이 있을 때만 하면 돼요. (안 해도 ①로 글은 다 써져요)</p>
-      <img src="guide-2.jpg" alt="AI로 글 쓰기 화면" loading="lazy">
+      <p class="where">왼쪽 <span class="kbd">2 글 고치기</span> → <span class="kbd">🤖 AI로 쓰기</span>. 따라 하고 싶은 캐러셀이 있을 때만 하면 돼요. (안 해도 ①로 글은 다 써져요)</p>
+      <img src="guide-2.jpg?v=3" alt="AI로 글 쓰기 화면" loading="lazy">
       <ol>
-        <li><b class="nb">1</b> <span class="kbd">＋ 더 넣기</span>를 눌러 열고, <b>레퍼런스 링크</b>에 따라 하고 싶은 게시물 주소를 붙여 넣어요. 그 게시물 글을 복사해서 <b>레퍼런스 글</b> 칸에 넣으면 더 정확해요.</li>
+        <li><b class="nb">1</b> 1단계 <span class="kbd">더 넣기</span>를 눌러 열고, <b>레퍼런스 링크</b>에 따라 하고 싶은 게시물 주소를 붙여 넣어요. 그 게시물 글을 복사해서 <b>레퍼런스 글</b> 칸에 넣으면 더 정확해요.</li>
         <li><b class="nb">2</b> <span class="kbd">ChatGPT로 (키 없음)</span>을 눌러요. ChatGPT가 새 창으로 열리고, 부탁할 글이 <b>이미 들어가 있어요.</b> ChatGPT에서 <b>보내기(↑)</b>만 누르세요.</li>
         <li><b class="nb">3</b> ChatGPT 답이 나오면 <b>답 전체를 복사</b>해서 (답 아래 📋 복사 버튼) 이 칸에 붙여 넣어요.</li>
         <li><b class="nb">4</b> <span class="kbd">캐러셀에 넣기</span>를 누르면 1장, 2장… 에 알아서 나눠 들어가요.</li>
@@ -511,7 +522,7 @@ header{background:rgba(255,255,255,.9)}
       <p class="tipbox">API 키가 있는 사람은 <span class="kbd">내 API 키로 바로</span>에 키를 넣으면 ChatGPT에 갈 필요 없이 바로 써져요.</p></div>
 
     <div class="step" id="g3"><h3>③ 사진 넣기</h3>
-      <p class="where">왼쪽 <span class="kbd">2 📸 사진</span></p>
+      <p class="where">왼쪽 <span class="kbd">3 사진</span></p>
       <img src="guide-3.jpg" alt="사진 넣기 화면" loading="lazy">
       <ol>
         <li><b class="nb">1</b> <span class="kbd">🖼️ 내 사진 고르기</span>를 누르고 사진을 <b>여러 장 한 번에</b> 골라요. 고른 순서대로 1장, 2장…에 들어가요.</li>
@@ -521,7 +532,7 @@ header{background:rgba(255,255,255,.9)}
       </ol></div>
 
     <div class="step" id="g4"><h3>④ AI로 사진 만들기 (사진이 없을 때)</h3>
-      <p class="where">왼쪽 <span class="kbd">2 📸 사진</span> → <span class="kbd">✨ AI로 사진 만들기</span></p>
+      <p class="where">왼쪽 <span class="kbd">3 사진</span> → <span class="kbd">✨ AI로 사진 만들기</span></p>
       <img src="guide-4.jpg" alt="AI 사진 만들기 창" loading="lazy">
       <ol>
         <li><b class="nb">1</b> <span class="kbd">📎 레퍼런스 올리기</span>로 참고할 사진을 넣어요. (상품 사진, 따라 하고 싶은 사진) <b>레퍼런스가 없으면 만들 수 없어요.</b></li>
@@ -532,21 +543,21 @@ header{background:rgba(255,255,255,.9)}
       <p class="tipbox">AI 사진은 상품이 실제와 다르게 나올 수 있어요. 꼭 실제 상품과 비교해 보고 써 주세요.</p></div>
 
     <div class="step" id="g5"><h3>⑤ 디자인 고르기</h3>
-      <p class="where">왼쪽 <span class="kbd">3 🎨 디자인</span></p>
+      <p class="where">왼쪽 <span class="kbd">4 디자인</span></p>
       <img src="guide-5.jpg" alt="디자인 고르기 화면" loading="lazy">
       <ol>
         <li><b class="nb">1</b> 마음에 드는 디자인 그림을 누르면 <b>모든 장</b>에 한 번에 바뀌어요. 그림 밑에 어떤 계정들이 쓰는 스타일인지 적혀 있어요.</li>
-        <li><b class="nb">2</b> <b>강조색 1</b>: 글에서 <span class="ex">[ ]</span>로 감싼 글자 색이에요. 동그라미를 누르거나 🎨를 눌러 원하는 색을 골라요.</li>
-        <li><b class="nb">3</b> <b>강조색 2</b>: <span class="ex">{ }</span>로 감싼 글자 색이에요.</li>
+        <li><b class="nb">2</b> <b>포인트 색 1</b>: 글에서 <span class="ex">[ ]</span>로 감싼 글자 색이에요. 동그라미를 누르거나 🎨를 눌러 원하는 색을 골라요.</li>
+        <li><b class="nb">3</b> <b>포인트 색 2</b>: <span class="ex">{ }</span>로 감싼 글자 색이에요.</li>
       </ol></div>
 
     <div class="step" id="g6"><h3>⑥ 한 장씩 고치기</h3>
       <p class="where">아래 작은 카드에서 고칠 장을 누르고, 오른쪽 칸에서 고쳐요</p>
-      <img src="guide-6.jpg" alt="한 장씩 고치기 화면" loading="lazy">
+      <img src="guide-6.jpg?v=3" alt="한 장씩 고치기 화면" loading="lazy">
       <ol>
         <li><b class="nb">1</b> 이 장의 글이에요. 바로 지우고 고쳐 쓰면 돼요. <b>엔터 친 곳에서만 줄이 바뀌어요.</b> (글이 길면 글씨가 알아서 조금 작아져요)</li>
         <li><b class="nb">★</b> <b>첫 장</b>은 <b>윗줄</b> 칸과 <b>큰 제목</b> 칸이 따로 있어요. 윗줄(방송 자막 디자인에선 검정 박스)을 지웠다가 다시 쓰면 그대로 돌아와요.</li>
-        <li><b class="nb">2</b> 강조하고 싶은 글자를 마우스로 <b>드래그해서 고른 뒤</b> <span class="kbd">노랑 강조</span>를 눌러요. 옆 🎨로 색을 바꿔요.</li>
+        <li><b class="nb">2</b> <b>포인트 색 칠하기</b>: 색을 넣고 싶은 글자를 마우스로 <b>긁어서 고른 뒤</b> 색 동그라미가 있는 <span class="kbd">이 색으로</span>를 눌러요. 두 가지 색을 쓸 수 있고, 옆 🎨로 색을 바꿔요.</li>
         <li><b class="nb">3</b> <b>크기</b> <span class="kbd">−</span> <span class="kbd">+</span>로 글씨 크기를 바꿔요. 옆의 <span class="kbd">2장부터 모두 이 크기로</span>를 누르면 2장~마지막 장이 같은 크기가 돼요. (첫 장은 그대로)</li>
         <li><b class="nb">4</b> <b>글씨 정렬</b>: <span class="kbd">⇤ 왼쪽</span> <span class="kbd">가운데</span> <span class="kbd">오른쪽 ⇥</span>로 줄 맞춤을 바꿔요. <b>글씨 위치</b>: 막대를 밀거나 <b>숫자(%)</b>를 적어요. 위·아래 80이면 위에서 80% 지점(아래쪽)이에요. 미리보기에서 글씨를 끌어도 돼요.</li>
         <li><b class="nb">5</b> 위치를 정했으면 <span class="kbd">2장부터 모두 이 위치·정렬로</span>를 눌러요. 2장~마지막 장 글씨 위치와 정렬이 <b>똑같이</b> 맞춰져요. (첫 장은 그대로)</li>
@@ -564,7 +575,7 @@ header{background:rgba(255,255,255,.9)}
       <p class="tipbox">만들던 건 이 기기에 자동 저장돼요. 창을 닫았다 열어도 그대로예요. 새로 시작하려면 오른쪽 위 <b>새로 만들기</b>.</p></div>
 
     <div class="step"><h3>꼭 지켜 주세요</h3>
-      <ul><li>남의 사진·방송 캡처를 쓰면 <b>사진 출처</b>를 적어 주세요. (<span class="kbd">3 🎨 디자인</span> → 더 꾸미기)</li>
+      <ul><li>남의 사진·방송 캡처를 쓰면 <b>사진 출처</b>를 적어 주세요. (<span class="kbd">4 디자인</span> → 더 꾸미기)</li>
       <li>효과·효능은 부풀리지 말고 확인된 내용만 써요.</li>
       <li>제휴 링크 게시물은 모든 장 오른쪽 위 <b>[광고]</b> 표시와 캡션의 수수료 문구를 지우지 마세요.</li>
       <li>쿠팡 파트너스 링크는 카드·캡션에 넣지 말고, 댓글 단 사람에게 <b>DM</b>으로 보내요.</li></ul></div>
@@ -963,8 +974,8 @@ function syncTop(){
  set('#topic',S.topic);set('#points',S.points||'');set('#refUrl',S.refUrl||'');set('#refText',S.refText||'');set('#person',S.person);set('#price1',S.price1);set('#price2',S.price2);set('#keyword',S.keyword);set('#handle',S.handle);set('#credit',S.credit);
  $('#font').value=S.font;$('#dim').value=S.dim;$('#dimV').textContent=S.dim+'%';$('#optAd').checked=S.ad;$('#optAi').checked=!!S.aiNote;$('#optNum').checked=S.num;
 }
-const NEXT={c:['p','다음: 사진 넣기 →'],p:['d','다음: 디자인 고르기 →'],d:['save','다 됐어요 · 저장하기 →']};
-function showPane(k){S.pane=k;$$('.steps button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='pane-'+k));$('#nextStep').textContent=NEXT[k][1];if(k==='d')renderStyles();}
+const NEXT={c:['e','✨ 글 만들기 →'],e:['p','다음: 사진 넣기 →'],p:['d','다음: 디자인 고르기 →'],d:['save','다 됐어요 · 저장하기 →']};
+function showPane(k){S.pane=k;$$('.steps button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='pane-'+k));$('#nextStep').textContent=NEXT[k][1];$('.make').classList.toggle('s1',k==='c');if(k==='d')renderStyles();}
 function syncEditor(){
  const s=S.slides[S.cur];ensureCells(s);if(S.cell>=cellCount(s))S.cell=0;
  const r=role(S.cur);$('#edTitle').textContent=`${S.cur+1}번째 장`;$('#edRole').textContent=r==='hooks'?'첫 장 · 후킹':r==='ctas'?'마지막 장 · 댓글 유도':'내용';
@@ -978,7 +989,7 @@ function syncEditor(){
  const names={'2v':['위','아래'],'2h':['왼쪽','오른쪽'],'4':['왼쪽 위','오른쪽 위','왼쪽 아래','오른쪽 아래']}[s.layout];
  $('#cellLbl').textContent=(names?names[S.cell]+' ':'')+'확대';
  $('#zoomBox').style.display=has?'flex':'none';$('#noPhoto').style.display=has?'none':'inline';
- $('#noPhoto').textContent=(names?names[S.cell]+' 칸: ':'')+'2 사진 탭에서 사진을 눌러 넣어요';
+ $('#noPhoto').textContent=(names?names[S.cell]+' 칸: ':'')+'3 사진 탭에서 사진을 눌러 넣어요';
  if(has)$('#zoom').value=Math.round((c.zoom||1)*100);
  $('#mvL').disabled=S.cur===0;$('#mvR').disabled=S.cur===S.slides.length-1;$('#del').disabled=S.slides.length<=2;$('#dup').disabled=S.slides.length>=10;
 }
@@ -987,7 +998,15 @@ function setCount(n){n=clamp(n,2,10);while(S.slides.length<n){S.slides.splice(S.
  S.cur=Math.min(S.cur,S.slides.length-1);autoFill(false);save();renderAll();}
 function splitCover(t){t=(t||'').replace(/\r/g,'');const m=t.match(/^([\s\S]*?)\n[ \t]*\n([\s\S]*)$/);if(m&&m[1].trim()&&m[2].trim())return{lead:m[1].replace(/\n+/g,' ').trim(),title:m[2].replace(/^\n+/,'')};return{lead:'',title:t};}
 function joinCover(lead,title){lead=(lead||'').trim();title=(title||'').replace(/\n[ \t]*\n/g,'\n');return lead?lead+'\n\n'+title:title;}
-function wrapSel(o,c){const t=$('#txt');const a=t.selectionStart,b=t.selectionEnd;if(a===b){toast('강조할 글자를 먼저 드래그해서 골라 주세요');t.focus();return;}const v=t.value;t.value=v.slice(0,a)+o+v.slice(a,b).replace(/[\[\]{}]/g,'')+c+v.slice(b);t.dispatchEvent(new Event('input'));t.focus();}
+function wrapSel(o,c){const t=$('#txt');const a=t.selectionStart,b=t.selectionEnd;if(a===b){toast('색을 넣을 글자를 먼저 마우스로 긁어서 골라 주세요');t.focus();return;}
+ const v=t.value,ch=[],col=[],map=[];let cur=0;
+ for(let i=0;i<v.length;i++){map[i]=ch.length;const x=v[i];if(x==='['){cur=1;continue;}if(x==='{'){cur=2;continue;}if(x===']'||x==='}'){cur=0;continue;}ch.push(x);col.push(x==='\n'?0:cur);if(x==='\n')cur=0;}
+ map[v.length]=ch.length;const pa=map[a],pb=map[b],k=o==='['?1:2;
+ let all=true;for(let i=pa;i<pb;i++)if(ch[i]!=='\n'&&col[i]!==k)all=false;
+ for(let i=pa;i<pb;i++)if(ch[i]!=='\n')col[i]=all?0:k;
+ let out='',prev=0,na=0,nb=0;const cl=['',']','}'],op=['','[','{'];
+ for(let i=0;i<=ch.length;i++){const cc=i<ch.length?col[i]:0;if(cc!==prev){if(prev)out+=cl[prev];if(cc)out+=op[cc];prev=cc;}if(i===pa)na=out.length;if(i===pb)nb=out.length;if(i<ch.length)out+=ch[i];}
+ t.value=out;t.dispatchEvent(new Event('input'));t.focus();t.setSelectionRange(na,nb);}
 
 /* ---------------- 창(모달) ---------------- */
 function openModal(id){$(id).classList.add('on');}
@@ -997,7 +1016,8 @@ function closeModal(el){el.classList.remove('on');if(el.id==='mAi')AI.open=false
 function bind(){
  $$('.tab').forEach(t=>t.onclick=()=>show(t.dataset.v));
  $$('.steps button').forEach(b=>b.onclick=()=>{showPane(b.dataset.t);save();});
- $('#nextStep').onclick=()=>{const n=NEXT[S.pane][0];if(n==='save')openSave();else{showPane(n);save();if(innerWidth<=980)$('.panel').scrollIntoView({behavior:'smooth',block:'start'});}};
+ $('#backS1').onclick=()=>{showPane('c');save();};
+ $('#nextStep').onclick=()=>{const n=NEXT[S.pane][0];if(S.pane==='c'&&!$('#topic').value.trim()&&!$('#points').value.trim()){toast('상품 이름이나 소구점을 먼저 적어 주세요');$('#topic').focus();return;}if(n==='save')openSave();else{if(S.pane==='c'){S.cur=0;renderAll();}showPane(n);save();if(innerWidth<=980)$('.panel').scrollIntoView({behavior:'smooth',block:'start'});}};
  const inp=(id,key,refill)=>$(id).addEventListener('input',e=>{S[key]=e.target.value;if(refill)autoFill(false);save();renderMain();renderThumbs();if(refill){renderStyles();syncEditor();}});
  inp('#topic','topic',1);inp('#person','person',1);inp('#price1','price1',1);inp('#price2','price2',1);inp('#keyword','keyword',1);inp('#handle','handle');inp('#credit','credit');
  $('#cntMinus').onclick=()=>{S.cntManual=true;setCount(S.slides.length-1);};$('#cntPlus').onclick=()=>{S.cntManual=true;setCount(S.slides.length+1);};
