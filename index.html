@@ -544,12 +544,13 @@ header{background:rgba(255,255,255,.9)}
 
     <div class="step" id="g4"><h3>④ AI로 사진 만들기 (사진이 없을 때)</h3>
       <p class="where">왼쪽 <span class="kbd">3 사진</span> → <span class="kbd">✨ AI로 사진 만들기</span></p>
-      <img src="guide-4.jpg" alt="AI 사진 만들기 창" loading="lazy">
+      <img src="guide-4.jpg?v=4" alt="AI 사진 만들기 창" loading="lazy">
       <ol>
         <li><b class="nb">1</b> <span class="kbd">📎 레퍼런스 올리기</span>로 참고할 사진을 넣어요. (상품 사진, 따라 하고 싶은 사진) <b>레퍼런스가 없으면 만들 수 없어요.</b></li>
         <li><b class="nb">2</b> 어떻게 만들지 골라요. 상품 모양을 지키려면 <b>제품은 그대로, 배경만 새로</b>가 제일 안전해요.</li>
-        <li><b class="nb">3</b> <span class="kbd">레퍼런스 복사 + ChatGPT 열기</span>를 눌러요 → ChatGPT 입력칸을 누르고 <b>붙여넣기</b>(컴퓨터 Ctrl+V / 맥 ⌘V)하면 사진이 붙어요 → <b>보내기</b>. 폰은 ChatGPT의 <b>＋</b>로 사진을 올려 주세요.</li>
-        <li><b class="nb">4</b> 사진이 나오면 저장하고(컴퓨터: 우클릭 → 이미지 복사 / 폰: 길게 눌러 저장) 다시 와서 <b>만든 사진 넣기</b>를 눌러 넣어요. 그 장에 바로 들어가요.</li>
+        <li><b class="nb">3</b> <span class="kbd">사진 복사 + ChatGPT 열기</span>를 눌러요 → ChatGPT 입력칸을 누르고 <b>붙여넣기</b>(컴퓨터 Ctrl+V / 맥 ⌘V) → 레퍼런스 사진이 붙어요. <b>아직 보내지 마세요.</b></li>
+        <li><b class="nb">4</b> 이 창으로 돌아와 <span class="kbd">부탁 글 복사</span>를 누르고 → ChatGPT 입력칸에 한 번 더 <b>붙여넣기</b> → 사진과 글이 같이 있는지 보고 <b>보내기</b>. 폰은 ChatGPT의 <b>＋</b>로 사진을 올리고 글을 붙여 넣어요.</li>
+        <li><b class="nb">5</b> 사진이 나오면 저장하고(컴퓨터: 우클릭 → 이미지 복사 / 폰: 길게 눌러 저장) 다시 와서 <b>만든 사진 넣기</b>를 눌러 넣어요. 그 장에 바로 들어가요.</li>
       </ol>
       <p class="tipbox">AI 사진은 상품이 실제와 다르게 나올 수 있어요. 꼭 실제 상품과 비교해 보고 써 주세요.</p></div>
 
@@ -645,8 +646,12 @@ header{background:rgba(255,255,255,.9)}
   <div class="seg wide" id="aiWay"><button data-w="gpt">ChatGPT로 (키 없음)</button><button data-w="key">내 API 키로 바로</button></div>
 
   <div id="wayGpt" style="margin-top:12px">
-   <button class="btn big dark" id="aiGo">레퍼런스 복사 + ChatGPT 열기</button>
-   <div class="tip">ChatGPT 입력칸을 누르고 <b>붙여넣기(⌘V / Ctrl+V)</b> → 레퍼런스 사진이 붙어요 → <b>보내기</b>.<br>폰은 ChatGPT의 <b>＋</b> 버튼으로 레퍼런스 사진을 올려 주세요. <a href="#" id="aiRefSave">레퍼런스 사진 저장</a></div>
+   <div class="gf-st" style="margin-top:0"><b>1</b><span>누르면 레퍼런스 사진이 복사되고 ChatGPT가 열려요. ChatGPT 입력칸을 누르고 <b>붙여넣기(⌘V / Ctrl+V)</b> → <b>사진이 붙었는지</b> 확인해요. <b>아직 보내지 마세요.</b></span></div>
+   <button class="btn big dark" id="aiGo" style="width:100%">사진 복사 + ChatGPT 열기</button>
+   <div class="gf-st"><b>2</b><span>이 창으로 돌아와 누르면 부탁 글이 복사돼요. ChatGPT 입력칸에 한 번 더 <b>붙여넣기</b> → 사진과 글이 같이 있으면 <b>보내기(↑)</b>.</span></div>
+   <button class="btn big" id="aiGo2" style="width:100%">부탁 글 복사</button>
+   <div class="tip">폰은 ChatGPT의 <b>＋</b> 버튼으로 레퍼런스 사진을 올리고, 2번 글을 붙여 넣어 주세요. <a href="#" id="aiRefSave">레퍼런스 사진 저장</a></div>
+   <div class="gf-st"><b>3</b><span>사진이 나오면 사진을 복사하거나 저장해서 아래에 넣어요.</span></div>
    <div class="drop2" id="aiDrop" style="margin-top:10px">만든 사진 넣기<small>ChatGPT에서 '이미지 복사' 후 이 창에서 붙여넣기 · 또는 저장한 사진을 눌러 고르기</small></div>
    <input type="file" id="aiFile" accept="image/*" hidden>
   </div>
@@ -1090,18 +1095,18 @@ const KEY_HELP={gemini:'https://aistudio.google.com/apikey',openai:'https://plat
 const kGet=p=>localStorage.getItem('bcKey_'+p)||'';
 function aiPrompt(){const s=S.slides[AI.si],r=role(AI.si);
  const line=plain(s.text||'').replace(/\s*\n+\s*/g,' ').trim();
- const topic=S.topic.trim()||'(상품·주제)';
+ const topic=S.topic.trim()||(parsePoints()[0]?.h||'');
  const pos=s.free?(s.free.cy<.4?'top':s.free.cy>.6?'bot':'mid'):(s.pos||styleOf(null,AI.si).pos);
  const space=pos==='top'?'위쪽 1/3은 글씨가 들어갈 자리라 단순하게':pos==='bot'?'아래쪽 1/3은 글씨가 들어갈 자리라 단순하게':'가운데에 글씨가 들어가니 배경이 너무 복잡하지 않게';
- let p=`첨부한 레퍼런스 사진을 참고해서 인스타그램 캐러셀용 사진 1장을 새로 만들어 줘.\n\n- 방법: ${MODE_TXT[AI.mode]}\n- 주제: ${topic}\n- 이 장 내용: "${line}"\n- 레퍼런스를 그대로 복사하지 말고 새 사진으로\n- 아이폰으로 찍은 것 같은 자연스러운 실사 사진\n- 비율: 세로 4:5\n- ${space}\n- 사진 안에 새 글자·자막·로고·워터마크는 넣지 마\n- 사람이 나오면 실제 연예인 얼굴로 만들지 말고 다른 일반인으로`;
+ let p=`첨부한 레퍼런스 사진을 참고해서 인스타그램 캐러셀용 사진 1장을 새로 만들어 줘.\n\n- 방법: ${MODE_TXT[AI.mode]}\n${topic?'- 주제: '+topic+'\n':''}- 이 장 내용: "${line}"\n- 레퍼런스를 그대로 복사하지 말고 새 사진으로\n- 아이폰으로 찍은 것 같은 자연스러운 실사 사진\n- 비율: 세로 4:5\n- ${space}\n- 사진 안에 새 글자·자막·로고·워터마크는 넣지 마\n- 사람이 나오면 실제 연예인 얼굴로 만들지 말고 다른 일반인으로`;
  const ex=$('#aiExtra').value.trim();if(ex)p+=`\n- 추가 요청: ${ex}`;
  return p;}
 function aiThumb(){const s=S.slides[AI.si];if(!s)return;draw(octx,s,AI.si,S.slides.length,{preview:true});$('#aiThumb').getContext('2d').drawImage(off,0,0,216,270);}
 function aiRefRender(){const box=$('#aiRefBox');const im=AI.ref&&IM.get(AI.ref);box.innerHTML=im?`<img src="${im.url}" alt="레퍼런스">`:'<span>사진 없음</span>';box.classList.toggle('on',!!im);
  const tr=$('#aiRefTray');tr.innerHTML='';S.photos.forEach(id=>{const m=IM.get(id);if(!m)return;const b=document.createElement('button');b.className='mph'+(id===AI.ref?' on':'');b.innerHTML=`<img src="${m.url}" alt="">`;b.onclick=()=>{AI.ref=id;aiSync();};tr.appendChild(b);});
- const ok=!!im;['#aiGo','#aiGen'].forEach(q=>{$(q).disabled=!ok||AI.busy;});
+ const ok=!!im;['#aiGo','#aiGo2','#aiGen'].forEach(q=>{$(q).disabled=!ok||AI.busy;});
  if(!ok){$('#aiGo').textContent='먼저 레퍼런스 사진을 넣어 주세요';$('#aiGen').textContent='먼저 레퍼런스 사진을 넣어 주세요';}
- else{$('#aiGo').textContent='레퍼런스 복사 + ChatGPT 열기';$('#aiGen').textContent=AI.busy?'만드는 중… (20초~1분)':'바로 만들기';}}
+ else{$('#aiGo').textContent='사진 복사 + ChatGPT 열기';$('#aiGen').textContent=AI.busy?'만드는 중… (20초~1분)':'바로 만들기';}}
 function aiSync(){AI.si=clamp(AI.si,0,S.slides.length-1);const s=S.slides[AI.si];
  $('#aiSlideT').textContent=`${AI.si+1}번째 장 사진`;$('#aiSlideS').textContent=plain(s.text||'').replace(/\s*\n+\s*/g,' ').trim()||'(글 없음)';
  $('#aiPrev').disabled=AI.si===0;$('#aiNext').disabled=AI.si===S.slides.length-1;
@@ -1172,8 +1177,10 @@ function bindAi(){
  $('#aiRefSave').onclick=async e=>{e.preventDefault();if(!AI.ref)return toast('레퍼런스 사진이 없어요');const b=await refPng();dl(b,'레퍼런스.png');};
  $('#aiGo').onclick=async()=>{if(!AI.ref)return;const p=$('#aiPrompt').value.trim()||aiPrompt();let ok=false;
   try{await navigator.clipboard.write([new ClipboardItem({'image/png':refPng()})]);ok=true;}catch(e){}
-  window.open('https://chatgpt.com/?hints=picture_v2&q='+encodeURIComponent(p),'_blank','noopener');
-  toast(ok?'레퍼런스 사진을 복사했어요. ChatGPT 입력칸에 붙여넣고 보내기!':'ChatGPT를 열었어요. ＋ 버튼으로 레퍼런스 사진을 올려 주세요');};
+  window.open('https://chatgpt.com/','bcChatGPT');
+  toast(ok?'사진을 복사했어요. ChatGPT 입력칸에 붙여넣기만 하고, 2번 부탁 글을 복사하러 와 주세요':'ChatGPT를 열었어요. ＋ 버튼으로 레퍼런스 사진을 올려 주세요');};
+ $('#aiGo2').onclick=async()=>{const p=$('#aiPrompt').value.trim()||aiPrompt();let ok=false;try{await navigator.clipboard.writeText(p);ok=true;}catch(e){}
+  if(ok)toast('부탁 글을 복사했어요. ChatGPT 입력칸에 붙여넣고 보내기!');else{const d=$('#aiPrompt').closest('details');if(d)d.open=true;$('#aiPrompt').select();toast('복사가 안 됐어요. 열린 글을 직접 복사해 주세요');}};
  const af=$('#aiFile');$('#aiDrop').onclick=()=>af.click();af.onchange=()=>{aiReceive(af.files);af.value='';};
  const dz=$('#aiDrop');['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,()=>dz.classList.add('over')));['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{dz.classList.remove('over');if(ev==='drop'&&e.dataTransfer?.files?.length){e.stopPropagation();e.preventDefault();aiReceive(e.dataTransfer.files);}}));
  const rb=$('#aiRefBox');['dragenter','dragover'].forEach(ev=>rb.addEventListener(ev,e=>{e.preventDefault();rb.classList.add('over');}));['dragleave','drop'].forEach(ev=>rb.addEventListener(ev,e=>{rb.classList.remove('over');if(ev==='drop'&&e.dataTransfer?.files?.length){e.stopPropagation();e.preventDefault();aiSetRef(e.dataTransfer.files);}}));
