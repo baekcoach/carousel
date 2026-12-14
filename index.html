@@ -455,10 +455,12 @@ header{background:rgba(255,255,255,.9)}
     <button class="btn sm" id="sizeAll" title="첫 장(표지)은 빼고 적용돼요">2장부터 모두 이 크기로</button>
    </div>
    <div class="tools posrow">
-    <span class="lbl">글씨 위치</span>
+    <span class="lbl">글씨 정렬</span>
+    <div class="seg" id="alSeg"><button data-a="left">⇤ 왼쪽</button><button data-a="center">가운데</button><button data-a="right">오른쪽 ⇥</button></div>
+    <span class="lbl" style="width:100%;margin-top:4px">글씨 위치</span>
     <span class="psl"><span>↕ 위·아래</span><input type="range" id="posY" min="6" max="94" step="1"><input type="number" class="pnum" id="posYn" min="6" max="94" step="1" inputmode="numeric"><i>%</i></span>
     <span class="psl"><span>↔ 좌·우</span><input type="range" id="posX" min="10" max="90" step="1"><input type="number" class="pnum" id="posXn" min="10" max="90" step="1" inputmode="numeric"><i>%</i></span>
-    <span class="row" style="gap:6px;width:100%"><button class="btn sm" id="posAll">2장부터 모두 이 위치로</button><button class="btn sm ghost" id="posReset">처음 위치</button></span>
+    <span class="row" style="gap:6px;width:100%"><button class="btn sm" id="posAll">2장부터 모두 이 위치·정렬로</button><button class="btn sm ghost" id="posReset">처음 위치</button></span>
     <span class="tip" style="margin:0;width:100%">숫자는 글씨 덩어리 가운데가 위에서(왼쪽에서) 몇 % 지점인지예요. 미리보기에서 끌어도 옮겨져요.</span>
    </div>
    <div class="tools">
@@ -546,8 +548,8 @@ header{background:rgba(255,255,255,.9)}
         <li><b class="nb">★</b> <b>첫 장</b>은 <b>윗줄</b> 칸과 <b>큰 제목</b> 칸이 따로 있어요. 윗줄(방송 자막 디자인에선 검정 박스)을 지웠다가 다시 쓰면 그대로 돌아와요.</li>
         <li><b class="nb">2</b> 강조하고 싶은 글자를 마우스로 <b>드래그해서 고른 뒤</b> <span class="kbd">노랑 강조</span>를 눌러요. 옆 🎨로 색을 바꿔요.</li>
         <li><b class="nb">3</b> <b>크기</b> <span class="kbd">−</span> <span class="kbd">+</span>로 글씨 크기를 바꿔요. 옆의 <span class="kbd">2장부터 모두 이 크기로</span>를 누르면 2장~마지막 장이 같은 크기가 돼요. (첫 장은 그대로)</li>
-        <li><b class="nb">4</b> <b>글씨 위치</b>: 막대를 밀거나 <b>숫자(%)</b>를 적어요. 위·아래 80이면 위에서 80% 지점(아래쪽)이에요. 미리보기에서 글씨를 끌어도 돼요.</li>
-        <li><b class="nb">5</b> 위치를 정했으면 <span class="kbd">2장부터 모두 이 위치로</span>를 눌러요. 2장~마지막 장 글씨 위치가 <b>똑같이</b> 맞춰져요. (첫 장은 그대로)</li>
+        <li><b class="nb">4</b> <b>글씨 정렬</b>: <span class="kbd">⇤ 왼쪽</span> <span class="kbd">가운데</span> <span class="kbd">오른쪽 ⇥</span>로 줄 맞춤을 바꿔요. <b>글씨 위치</b>: 막대를 밀거나 <b>숫자(%)</b>를 적어요. 위·아래 80이면 위에서 80% 지점(아래쪽)이에요. 미리보기에서 글씨를 끌어도 돼요.</li>
+        <li><b class="nb">5</b> 위치를 정했으면 <span class="kbd">2장부터 모두 이 위치·정렬로</span>를 눌러요. 2장~마지막 장 글씨 위치와 정렬이 <b>똑같이</b> 맞춰져요. (첫 장은 그대로)</li>
       </ol></div>
 
     <div class="step" id="g7"><h3>⑦ 저장하고 인스타에 올리기</h3>
@@ -873,7 +875,7 @@ function draw(ctx,s,i,n,o={}){
  let base=st.size*(s.size||1)*(cover&&!st._hasCover?1.1:1);
  const align=s.align||st.align;
  const padX=st.padX??(st.box?150:(st.lineBox?130:80));
- const maxW=st.boxFull?(W-2*padX-2*(st.boxInner||50)):(W-padX*2+(align==='left'&&!st.box?20:0));
+ const maxW=st.boxFull?(W-2*padX-2*(st.boxInner||50)):(W-padX*2+(align!=='center'&&!st.box?20:0));
  {const nat=layout(ctx,s.text,st,base,1e9,cover);if(nat.bw>maxW){const k=Math.max(cover?.6:.72,maxW/nat.bw*.97);base*=k;}}
  const Lt=layout(ctx,s.text,st,base,maxW,cover);
  const bpad=st.box?(st.boxPadY??40):0;
@@ -883,7 +885,8 @@ function draw(ctx,s,i,n,o={}){
  let by;
  if(pos==='top')by=top0;else if(pos==='bot')by=H-(st.bottom??(S.handle?150:118))-Lt.bh-bpad;else if(pos==='mid')by=(H-Lt.bh)/2+tagH/2;else by=s.free.cy*H-Lt.bh/2;
  let cx=pos==='free'?s.free.cx*W:W/2;
- let bx=align==='left'?(pos==='free'?cx-Lt.bw/2:padX):cx-Lt.bw/2;
+ const edgeL=padX+(st.boxFull?(st.boxInner||50):0);
+ let bx=pos==='free'?cx-Lt.bw/2:(align==='left'?edgeL:align==='right'?W-edgeL-Lt.bw:cx-Lt.bw/2);
  // 사진 위 그라데이션
  if(Lt.lines.length&&(st.overlay==='grad'||st.overlay==='gradLight')){const a=st.overlay==='grad'?.78:.55;const mid=by+Lt.bh/2;
   if(mid<H*.45){const e=Math.min(H,by+Lt.bh+260);const g=ctx.createLinearGradient(0,0,0,e);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(.55,`rgba(0,0,0,${a*.6})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,e);}
@@ -891,12 +894,12 @@ function draw(ctx,s,i,n,o={}){
   else{ctx.fillStyle=`rgba(0,0,0,${a*.45})`;ctx.fillRect(0,0,W,H);}}
  if(st.overlay==='dim'&&Lt.lines.length){ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(0,0,W,H);}
  // 흰 박스
- if(st.box&&Lt.lines.length){ctx.save();if(st.boxShadow!==false){ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=30;ctx.shadowOffsetY=8;}ctx.fillStyle=st.box;const bpx=st.boxPadX??56;const bxx=st.boxFull?padX:(align==='left'?bx:cx-Lt.bw/2)-bpx,bww=st.boxFull?W-2*padX:Lt.bw+2*bpx;rr(ctx,bxx,by-bpad,bww,Lt.bh+2*bpad,st.boxRadius??30);ctx.fill();if(st.boxBorder){ctx.shadowColor='transparent';ctx.lineWidth=st.boxBorderW||2;ctx.strokeStyle=st.boxBorder;ctx.stroke();}ctx.restore();}
+ if(st.box&&Lt.lines.length){ctx.save();if(st.boxShadow!==false){ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=30;ctx.shadowOffsetY=8;}ctx.fillStyle=st.box;const bpx=st.boxPadX??56;const bxx=st.boxFull?padX:bx-bpx,bww=st.boxFull?W-2*padX:Lt.bw+2*bpx;rr(ctx,bxx,by-bpad,bww,Lt.bh+2*bpad,st.boxRadius??30);ctx.fill();if(st.boxBorder){ctx.shadowColor='transparent';ctx.lineWidth=st.boxBorderW||2;ctx.strokeStyle=st.boxBorder;ctx.stroke();}ctx.restore();}
  // 라벨
- if(tagOn&&Lt.lines.length){const t=(S.tagText||'꿀템 정보').trim();ctx.font=fontStr(800,44,'Pretendard');const tw=ctx.measureText(t).width;const px=align==='left'?bx:cx-(tw+48)/2;ctx.fillStyle='#E8322B';rr(ctx,px,by-tagH,tw+48,70,14);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(t,px+24,by-tagH+36);}
+ if(tagOn&&Lt.lines.length){const t=(S.tagText||'꿀템 정보').trim();ctx.font=fontStr(800,44,'Pretendard');const tw=ctx.measureText(t).width;const px=align==='left'?bx:align==='right'?bx+Lt.bw-(tw+48):bx+(Lt.bw-(tw+48))/2;ctx.fillStyle='#E8322B';rr(ctx,px,by-tagH,tw+48,70,14);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(t,px+24,by-tagH+36);}
  // 글
  const hlc=S.hl;
- const lineX=L=>align==='left'?bx:cx-L.w/2;
+ const lineX=L=>{let x=align==='left'?bx:align==='right'?bx+Lt.bw-L.w:bx+(Lt.bw-L.w)/2;if(L.lead&&st.leadBox)x+=align==='left'?L.fs*.6:align==='right'?-L.fs*.6:0;return x;};
  if(st.leadBox){Lt.lines.forEach(L=>{if(!L.lead||!L.w)return;ctx.fillStyle=st.leadBox;ctx.fillRect(lineX(L)-L.fs*.6,by+L.y-L.fs*.25,L.w+L.fs*1.2,L.lh+L.fs*.5);});}
  if(st.hlMode==='bg'){Lt.lines.forEach(L=>{let x=lineX(L);L.runs.forEach(r=>{if(r.hl){ctx.fillStyle=r.hl===2?S.hl2:hlc;ctx.fillRect(x-3,by+L.y+L.lh/2-L.fs*.62,r.w+6,L.fs*1.2);}x+=r.w;});});}
  if(st.lineBox){Lt.lines.forEach(L=>{if(!L.w)return;ctx.fillStyle=st.lineBox;rr(ctx,lineX(L)-24,by+L.y+5,L.w+48,L.lh-10,12);ctx.fill();});}
@@ -905,7 +908,7 @@ function draw(ctx,s,i,n,o={}){
  Lt.lines.forEach(L=>{let x=lineX(L);fnt(ctx,L.wt,L.fs,st);
   L.runs.forEach(r=>{const hc=r.hl===2?S.hl2:hlc;const col=(r.hl&&st.hlMode==='color'&&!(L.lead&&st.leadBox))?hc:(r.hl&&st.hlMode==='bg'&&!st.stroke?(isLight(hc)?'#111':'#fff'):st.color);if(st.hlMode==='bold')fnt(ctx,r.hl?800:L.wt,L.fs,st);ctx.fillStyle=col;if(st.tshadow&&!(st.stroke&&!(L.lead&&st.leadBox))){ctx.shadowColor=st.tshadow.c;ctx.shadowBlur=st.tshadow.b;ctx.shadowOffsetY=st.tshadow.y;}else if(st.shadow&&!st.stroke)shadowOn(ctx,st.shadowStrong);ctx.fillText(r.t,x,by+L.y+L.lh/2);shadowOff(ctx);
    if(r.sk){ctx.fillStyle=col;ctx.fillRect(x-4,by+L.y+L.lh/2-L.fs*.04,r.w+8,Math.max(4,L.fs*.07));}x+=r.w;});});
- s._box=Lt.lines.length?{x:(align==='left'?bx:cx-Lt.bw/2)-30,y:by-30-tagH,w:Lt.bw+60,h:Lt.bh+60+tagH}:null;
+ s._box=Lt.lines.length?{x:bx-30,y:by-30-tagH,w:Lt.bw+60,h:Lt.bh+60+tagH}:null;
  // 작은 글씨들
  if('letterSpacing' in ctx)ctx.letterSpacing='0px';
  let ty=62;
@@ -965,6 +968,7 @@ function showPane(k){S.pane=k;$$('.steps button').forEach(b=>b.classList.toggle(
 function syncEditor(){
  const s=S.slides[S.cur];ensureCells(s);if(S.cell>=cellCount(s))S.cell=0;
  const r=role(S.cur);$('#edTitle').textContent=`${S.cur+1}번째 장`;$('#edRole').textContent=r==='hooks'?'첫 장 · 후킹':r==='ctas'?'마지막 장 · 댓글 유도':'내용';
+ {const al=s.align||styleOf(null,S.cur).align||'center';$$('#alSeg button').forEach(b=>b.classList.toggle('on',b.dataset.a===al));}
  {const cv=S.cur===0;$('#leadBox').style.display=cv?'block':'none';$('#sizeAll').style.display=cv?'none':'';$('#posAll').style.display=cv?'none':'';const sp=cv?splitCover(s.text):{lead:'',title:s.text};if(document.activeElement!==$('#txt'))$('#txt').value=sp.title;if(cv&&document.activeElement!==$('#leadIn'))$('#leadIn').value=sp.lead;
   $('#leadHint').textContent=STYLES[S.style]?.cover?.leadBox?'큰 제목 위 검정 박스에 들어가요 · 비우면 박스도 없어져요':'큰 제목 위에 작게 들어가요 · 비우면 없어져요';}
  $('#sizeV').textContent=Math.round((s.size||1)*100)+'%';
@@ -1017,8 +1021,9 @@ function bind(){
  const posSet=(src)=>{const s=S.slides[S.cur];if(src==='n'){$('#posY').value=$('#posYn').value;$('#posX').value=$('#posXn').value;}s.free={cx:clamp($('#posX').value/100,.1,.9),cy:clamp($('#posY').value/100,.06,.94)};if(src!=='n'){$('#posYn').value=Math.round(s.free.cy*100);$('#posXn').value=Math.round(s.free.cx*100);}renderMain();renderThumbs();save();};
  $('#posY').oninput=()=>posSet();$('#posX').oninput=()=>posSet();
  ['#posYn','#posXn'].forEach(id=>{$(id).addEventListener('input',()=>{if($(id).value!=='')posSet('n');});$(id).addEventListener('change',()=>{const e=$(id);e.value=clamp(+e.value||50,+e.min,+e.max);posSet('n');});});
- $('#posAll').onclick=()=>{const c=curCenter(S.slides[S.cur]);S.slides.forEach((s,i)=>{if(i>0)s.free={cx:c.cx,cy:c.cy};});save();renderAll();toast(`2장부터 모두 위·아래 ${Math.round(c.cy*100)}%, 좌·우 ${Math.round(c.cx*100)}%로 맞췄어요`);};
- $('#posReset').onclick=()=>{const s=S.slides[S.cur];s.free=null;s.pos=null;save();renderAll();};
+ $$('#alSeg button').forEach(b=>b.onclick=()=>{const s=S.slides[S.cur];s.align=b.dataset.a;save();renderAll();});
+ $('#posAll').onclick=()=>{const cs=S.slides[S.cur];const c=curCenter(cs);S.slides.forEach((s,i)=>{if(i>0){s.free={cx:c.cx,cy:c.cy};s.align=cs.align||null;}});save();renderAll();toast(`2장부터 모두 위·아래 ${Math.round(c.cy*100)}%, 좌·우 ${Math.round(c.cx*100)}%, 정렬도 똑같이 맞췄어요`);};
+ $('#posReset').onclick=()=>{const s=S.slides[S.cur];s.free=null;s.pos=null;s.align=null;save();renderAll();};
  $$('#laySeg button').forEach(b=>b.onclick=()=>{const s=S.slides[S.cur];s.layout=b.dataset.l;ensureCells(s);S.cell=0;save();renderAll();});
  $('#zoom').oninput=e=>{const c=S.slides[S.cur].cells[S.cell];if(c){c.zoom=e.target.value/100;renderMain();renderThumbs();save();}};
  $('#rmPhoto').onclick=()=>{const c=S.slides[S.cur].cells[S.cell];if(c){c.img=null;c.zoom=1;c.ox=0;c.oy=0;}save();renderAll();};
