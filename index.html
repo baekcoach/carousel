@@ -184,6 +184,13 @@ input[type=range]{accent-color:var(--ink)}
 .guide .step ul{margin:6px 0 0;padding-left:18px}
 .kbd{display:inline-block;background:var(--pri);color:#fff;border-radius:6px;padding:1px 7px;font-weight:700;font-size:13px}
 .mk{background:linear-gradient(transparent 55%,#ffe14d 55%)}
+.hunt{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--sh)}
+.hunt-h{font-weight:900;font-size:16px;margin-bottom:10px}.hunt-h span{font-weight:600;font-size:12px;color:var(--muted);margin-left:6px}
+.hunt .row{display:flex;gap:6px;align-items:center}.hunt .row .in{flex:1;min-width:0}.hunt .row .btn{flex:none}
+.hunt .tip{margin-top:10px}
+h3.t3{font-size:17px;margin:22px 0 4px}
+.ref .acts{display:flex;gap:6px;flex-wrap:wrap}
+.ref .memo{font-size:13.5px;color:#333;line-height:1.5}
 .pats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0 20px}
 .pat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.55}
 .pat b{display:block;font-size:14.5px;margin-bottom:3px}
@@ -500,7 +507,23 @@ header{background:rgba(255,255,255,.9)}
 
 <section class="view" id="v-trend">
   <h2 class="t">요즘 뜨는 캐러셀</h2>
-  <p class="d" id="trendDesc">댓글·좋아요가 많이 달린 캐러셀 모음이에요. 첫 장 글을 그대로 베끼지 말고, <b>구조</b>(첫 장 후킹 → 장점 → 댓글 유도)만 가져와서 내 상품으로 바꿔 써 보세요.</p>
+  <p class="d">내 인스타·틱톡 계정으로 직접 찾고, 마음에 드는 건 <b>내가 찾은 캐러셀</b>에 모아 두세요. 첫 장 글을 그대로 베끼지 말고 <b>구조</b>(첫 장 후킹 → 장점 → 댓글 유도)만 가져와요.</p>
+
+  <div class="hunt">
+   <div class="hunt-h">🔎 내 계정으로 직접 찾기 <span>내 인스타·틱톡 로그인 그대로 새 창으로 열려요</span></div>
+   <div class="row hunt-q"><input class="in" id="huntQ" placeholder="키워드 예: 영양제, 살림템, 다이어트" maxlength="30"><button class="btn sm dark" id="huntIg">인스타에서 찾기</button><button class="btn sm" id="huntTt">틱톡에서 찾기</button></div>
+   <div class="chips" id="huntTags" style="margin-top:8px"></div>
+   <div class="tip">여러 장짜리(캐러셀) 중 <b>댓글·좋아요가 많은 것</b>을 골라요. 게시물 링크를 복사해서(인스타: ⋯ → 링크 복사 / 틱톡: 공유 → 링크 복사) 아래에 저장해요.</div>
+  </div>
+
+  <div class="hunt">
+   <div class="hunt-h">⭐ 내가 찾은 캐러셀 <span>이 기기에만 저장돼요</span></div>
+   <div class="row"><input class="in" id="myUrl" placeholder="게시물 링크 붙여넣기 (인스타·틱톡)" inputmode="url"><button class="btn sm dark" id="myAdd">저장</button></div>
+   <input class="in" id="myMemo" placeholder="메모 (선택) 예: 첫 장 '장나라가 먹는 이것' · 댓글 2천" maxlength="80" style="margin-top:6px">
+   <div class="list" id="myList" style="margin-top:12px"></div>
+  </div>
+
+  <h3 class="t3" id="trendDesc">백코치가 고른 캐러셀</h3>
   <div class="pats" id="pats"></div>
   <div class="chips" id="trendFilter" style="margin-bottom:12px"></div>
   <div class="list" id="trendList"></div>
@@ -674,7 +697,7 @@ header{background:rgba(255,255,255,.9)}
 </div></div>
 
 <div class="toast" id="toast"></div>
-<script src="trends.js"></script>
+<script src="trends.js?v=20261214b"></script>
 <script>
 (()=>{
 'use strict';
@@ -1257,15 +1280,32 @@ async function zip(files){const enc=new TextEncoder();const parts=[],cen=[];let 
 
 /* ---------------- 요즘 뜨는 캐러셀 ---------------- */
 function buildTrends(){const T=window.TRENDS||{items:[],patterns:[]};
- if(T.updated)$('#trendDesc').insertAdjacentHTML('beforeend',` <span style="color:#111;font-weight:700">· ${T.updated} 기준</span>`);
+ if(T.updated)$('#trendDesc').insertAdjacentHTML('beforeend',` <span style="color:var(--sub);font-weight:600;font-size:13px">· ${T.updated} 기준</span>`);
+ bindHunt();
  $('#pats').innerHTML=(T.patterns||[]).map(p=>`<div class="pat"><b>${esc(p.t)}</b>${esc(p.d)}</div>`).join('');
  let f='all';const fl=$('#trendFilter');const opts=[['all','전체'],['ig','인스타'],['tt','틱톡']];
  const draw=()=>{fl.innerHTML='';opts.forEach(([k,n])=>{const b=document.createElement('button');b.className='chip'+(f===k?' on':'');b.textContent=n;b.onclick=()=>{f=k;draw();};fl.appendChild(b);});
   const items=(T.items||[]).filter(x=>f==='all'||x.pf===f);
   $('#trendList').innerHTML=items.length?items.map((x,i)=>`<div class="ref"><div class="top"><span class="rk">${x.rank||i+1}</span><span>@${esc(x.acc||'')}</span><span>${esc(x.date||'')}</span><span class="pf ${x.pf}">${x.pf==='ig'?'인스타':'틱톡'}</span></div>
    <h4>${esc(x.topic||'')}</h4>${x.hook?`<div class="hook">“${esc(x.hook)}”</div>`:''}<div class="meta">${x.likes?'좋아요 '+esc(x.likes):''}${x.comments?' · 댓글 '+esc(x.comments):''}${x.slides?' · '+esc(x.slides)+'장':''}</div>${x.flag?`<div class="flag">${esc(x.flag)}</div>`:''}
-   <a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener">게시물 열어보기 ↗</a></div>`).join(''):'<p class="d">아직 목록이 없어요.</p>';};
+   <div class="acts"><a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener">게시물 열어보기 ↗</a><button class="btn sm dark" data-useref="${esc(x.url)}">레퍼런스로 쓰기</button></div></div>`).join(''):'<p class="d">아직 목록이 없어요.</p>';bindUseRef($('#trendList'));};
  draw();}
+const HUNT_TAGS=['쿠팡추천','살림템','주방템','자취템','육아템','영양제','다이어트','뷰티템','다이소','캠핑템'];
+function useRef(url){S.refUrl=url;$('#refUrl').value=url;$('#moreIn').open=true;save();show('make');showPane('c');toast('레퍼런스 링크를 넣었어요. ChatGPT로 글 쓰기를 누르면 이 말투를 따라 써요');setTimeout(()=>$('#refUrl').scrollIntoView({behavior:'smooth',block:'center'}),150);}
+function bindUseRef(root){root.querySelectorAll('[data-useref]').forEach(b=>b.onclick=()=>useRef(b.dataset.useref));}
+const myGet=()=>{try{return JSON.parse(localStorage.getItem('bcMyRefs')||'[]');}catch(e){return [];}};
+function drawMine(){const L=myGet();$('#myList').innerHTML=L.length?L.map((x,i)=>`<div class="ref"><div class="top"><span class="pf ${x.pf}">${x.pf==='tt'?'틱톡':'인스타'}</span><span>${esc(x.at||'')} 저장</span></div>${x.memo?`<div class="memo">${esc(x.memo)}</div>`:''}<div class="acts"><a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener">열어보기 ↗</a><button class="btn sm dark" data-useref="${esc(x.url)}">레퍼런스로 쓰기</button><button class="btn sm ghost" data-mydel="${i}">삭제</button></div></div>`).join(''):'<p class="d" style="margin:0">아직 없어요. 위에서 찾은 게시물 링크를 붙여 넣고 저장해 보세요.</p>';
+ bindUseRef($('#myList'));$('#myList').querySelectorAll('[data-mydel]').forEach(b=>b.onclick=()=>{if(!confirm('이 캐러셀을 목록에서 지울까요?'))return;const L=myGet();L.splice(+b.dataset.mydel,1);localStorage.setItem('bcMyRefs',JSON.stringify(L));drawMine();});}
+function bindHunt(){const q=()=>$('#huntQ').value.trim();
+ $('#huntTags').innerHTML=HUNT_TAGS.map(t=>`<button class="chip" data-t="${t}">#${t}</button>`).join('');
+ $('#huntTags').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('#huntQ').value=b.dataset.t;$$('#huntTags .chip').forEach(c=>c.classList.toggle('on',c===b));});
+ $('#huntIg').onclick=()=>{const k=q();window.open(k?'https://www.instagram.com/explore/search/keyword/?q='+encodeURIComponent(k):'https://www.instagram.com/explore/','_blank','noopener');};
+ $('#huntTt').onclick=()=>{const k=q();window.open(k?'https://www.tiktok.com/search?q='+encodeURIComponent(k):'https://www.tiktok.com/explore','_blank','noopener');};
+ $('#myAdd').onclick=()=>{let u=$('#myUrl').value.trim();const m=u.match(/https?:\/\/\S+/);if(!m){toast('게시물 링크를 붙여 넣어 주세요');$('#myUrl').focus();return;}u=m[0];
+  const L=myGet();if(L.some(x=>x.url===u)){toast('이미 저장한 링크예요');return;}const d=new Date();
+  L.unshift({url:u,memo:$('#myMemo').value.trim(),pf:/tiktok\.com/.test(u)?'tt':'ig',at:`${d.getMonth()+1}/${d.getDate()}`});localStorage.setItem('bcMyRefs',JSON.stringify(L.slice(0,100)));
+  $('#myUrl').value='';$('#myMemo').value='';drawMine();toast('저장했어요');};
+ drawMine();}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------------- 시작 ---------------- */
