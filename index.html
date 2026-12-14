@@ -439,6 +439,11 @@ header{background:rgba(255,255,255,.9)}
     <button class="btn sm ghost" id="dup">복제</button>
     <button class="btn sm ghost" id="del">삭제</button>
    </div>
+   <div id="leadBox" style="display:none">
+    <label class="l" for="leadIn" style="margin-top:0">윗줄 <span class="lsub" id="leadHint">큰 제목 위에 작게 들어가요 · 비우면 없어져요</span></label>
+    <input class="in" id="leadIn" placeholder="예: 요즘 난리 난 (비워도 돼요)" maxlength="40">
+    <label class="l" for="txt">큰 제목</label>
+   </div>
    <textarea class="in" id="txt" placeholder="이 장에 들어갈 글"></textarea>
    <div class="tools">
     <span class="hlgrp"><button class="hlbtn" id="mkHl"><i id="hlI"></i><span id="hlN">노랑</span> 강조</button><label class="cpick" title="강조색 바꾸기"><input type="color" id="hlPick">🎨</label></span>
@@ -461,7 +466,7 @@ header{background:rgba(255,255,255,.9)}
     <span id="zoomBox" class="row" style="gap:6px"><span class="lbl" id="cellLbl">확대</span><input type="range" id="zoom" min="100" max="300" step="5" style="width:110px"><button class="btn sm" id="rmPhoto">사진 빼기</button></span>
     <span class="tip" id="noPhoto" style="margin:0">2 사진 탭에서 사진을 눌러 넣어요</span>
    </div>
-   <div class="tip">글자를 드래그해 고른 뒤 <b>강조</b> 버튼을 누르세요. 🎨로 색을 바꿔요. 한 줄을 비우면 <b>첫 장은 위가 작은 윗줄</b>, 다른 장은 아래가 작은 글씨가 돼요.</div>
+   <div class="tip">글자를 드래그해 고른 뒤 <b>강조</b> 버튼을 누르세요. 🎨로 색을 바꿔요. 첫 장 윗줄은 <b>윗줄 칸</b>에 따로 써요. 다른 장은 한 줄을 비우면 아래가 작은 글씨가 돼요.</div>
   </div>
  </div>
 </section>
@@ -537,6 +542,7 @@ header{background:rgba(255,255,255,.9)}
       <img src="guide-6.jpg" alt="한 장씩 고치기 화면" loading="lazy">
       <ol>
         <li><b class="nb">1</b> 이 장의 글이에요. 바로 지우고 고쳐 쓰면 돼요. <b>엔터 친 곳에서만 줄이 바뀌어요.</b> (글이 길면 글씨가 알아서 조금 작아져요)</li>
+        <li><b class="nb">★</b> <b>첫 장</b>은 <b>윗줄</b> 칸과 <b>큰 제목</b> 칸이 따로 있어요. 윗줄(방송 자막 디자인에선 검정 박스)을 지웠다가 다시 쓰면 그대로 돌아와요.</li>
         <li><b class="nb">2</b> 강조하고 싶은 글자를 마우스로 <b>드래그해서 고른 뒤</b> <span class="kbd">노랑 강조</span>를 눌러요. 옆 🎨로 색을 바꿔요.</li>
         <li><b class="nb">3</b> <b>크기</b> <span class="kbd">−</span> <span class="kbd">+</span>로 글씨 크기를 바꿔요.</li>
         <li><b class="nb">4</b> <b>글씨 위치</b>: 막대를 밀거나 <b>숫자(%)</b>를 적어요. 위·아래 80이면 위에서 80% 지점(아래쪽)이에요. 미리보기에서 글씨를 끌어도 돼요.</li>
@@ -958,7 +964,8 @@ function showPane(k){S.pane=k;$$('.steps button').forEach(b=>b.classList.toggle(
 function syncEditor(){
  const s=S.slides[S.cur];ensureCells(s);if(S.cell>=cellCount(s))S.cell=0;
  const r=role(S.cur);$('#edTitle').textContent=`${S.cur+1}번째 장`;$('#edRole').textContent=r==='hooks'?'첫 장 · 후킹':r==='ctas'?'마지막 장 · 댓글 유도':'내용';
- if(document.activeElement!==$('#txt'))$('#txt').value=s.text;
+ {const cv=S.cur===0;$('#leadBox').style.display=cv?'block':'none';const sp=cv?splitCover(s.text):{lead:'',title:s.text};if(document.activeElement!==$('#txt'))$('#txt').value=sp.title;if(cv&&document.activeElement!==$('#leadIn'))$('#leadIn').value=sp.lead;
+  $('#leadHint').textContent=STYLES[S.style]?.cover?.leadBox?'큰 제목 위 검정 박스에 들어가요 · 비우면 박스도 없어져요':'큰 제목 위에 작게 들어가요 · 비우면 없어져요';}
  $('#sizeV').textContent=Math.round((s.size||1)*100)+'%';
  {const c0=curCenter(s);if(document.activeElement!==$('#posY'))$('#posY').value=Math.round(c0.cy*100);if(document.activeElement!==$('#posX'))$('#posX').value=Math.round(c0.cx*100);}
  $$('#laySeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===s.layout));
@@ -973,6 +980,8 @@ function syncEditor(){
 function setCount(n){n=clamp(n,2,10);while(S.slides.length<n){S.slides.splice(S.slides.length-1,0,blankSlide());}
  while(S.slides.length>n){S.slides.splice(S.slides.length-2,1);}
  S.cur=Math.min(S.cur,S.slides.length-1);autoFill(false);save();renderAll();}
+function splitCover(t){t=(t||'').replace(/\r/g,'');const m=t.match(/^([\s\S]*?)\n[ \t]*\n([\s\S]*)$/);if(m&&m[1].trim()&&m[2].trim())return{lead:m[1].replace(/\n+/g,' ').trim(),title:m[2].replace(/^\n+/,'')};return{lead:'',title:t};}
+function joinCover(lead,title){lead=(lead||'').trim();title=(title||'').replace(/\n[ \t]*\n/g,'\n');return lead?lead+'\n\n'+title:title;}
 function wrapSel(o,c){const t=$('#txt');const a=t.selectionStart,b=t.selectionEnd;if(a===b){toast('강조할 글자를 먼저 드래그해서 골라 주세요');t.focus();return;}const v=t.value;t.value=v.slice(0,a)+o+v.slice(a,b).replace(/[\[\]{}]/g,'')+c+v.slice(b);t.dispatchEvent(new Event('input'));t.focus();}
 
 /* ---------------- 창(모달) ---------------- */
@@ -996,10 +1005,11 @@ function bind(){
  $('#font').onchange=e=>{S.font=e.target.value;save();renderAll();};
  $('#dim').oninput=e=>{S.dim=+e.target.value;$('#dimV').textContent=S.dim+'%';save();renderMain();renderThumbs();renderStyles();};
  [['#optAd','ad'],['#optAi','aiNote'],['#optNum','num']].forEach(([id,k])=>$(id).onchange=e=>{S[k]=e.target.checked;save();renderAll();});
- $('#txt').addEventListener('input',e=>{const s=S.slides[S.cur];s.text=e.target.value;s.edited=true;save();renderMain();renderThumbs();if(S.cur===0)renderStyles();});
+ $('#txt').addEventListener('input',e=>{const s=S.slides[S.cur];s.text=S.cur===0?joinCover($('#leadIn').value,e.target.value):e.target.value;s.edited=true;save();renderMain();renderThumbs();if(S.cur===0)renderStyles();});
+ $('#leadIn').addEventListener('input',e=>{const s=S.slides[S.cur];if(S.cur!==0)return;s.text=joinCover(e.target.value,$('#txt').value);s.edited=true;save();renderMain();renderThumbs();renderStyles();});
  $('#mkHl').onclick=()=>wrapSel('[',']');
  [['#hlPick','hl'],['#hl2Pick','hl2']].forEach(([id,k])=>$(id).oninput=e=>{S[k]=e.target.value;syncTop();save();renderMain();renderThumbs();renderStyles();});$('#mkHl2').onclick=()=>wrapSel('{','}');
- $('#nextTxt').onclick=()=>{nextText(S.slides[S.cur],S.cur);$('#txt').value=S.slides[S.cur].text;save();renderAll();};
+ $('#nextTxt').onclick=()=>{nextText(S.slides[S.cur],S.cur);$('#txt').blur();$('#leadIn').blur();save();renderAll();syncEditor();};
  const sz=d=>{const s=S.slides[S.cur];s.size=clamp(Math.round(((s.size||1)+d)*100)/100,.6,1.6);save();syncEditor();renderMain();renderThumbs();};
  $('#szM').onclick=()=>sz(-.1);$('#szP').onclick=()=>sz(.1);
  const posSet=(src)=>{const s=S.slides[S.cur];if(src==='n'){$('#posY').value=$('#posYn').value;$('#posX').value=$('#posXn').value;}s.free={cx:clamp($('#posX').value/100,.1,.9),cy:clamp($('#posY').value/100,.06,.94)};if(src!=='n'){$('#posYn').value=Math.round(s.free.cy*100);$('#posXn').value=Math.round(s.free.cx*100);}renderMain();renderThumbs();save();};
