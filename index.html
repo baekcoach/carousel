@@ -44,7 +44,10 @@ main{max-width:1280px;margin:0 auto;padding:18px}
 .panel{grid-area:panel;position:sticky;top:72px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;min-width:0}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:#faf9fe}
 .steps button{border:0;background:none;padding:14px 2px 12px;font-weight:800;font-size:14px;color:#9a9aa3;border-bottom:3px solid transparent;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;letter-spacing:-.3px}
-.make.s1 .editor{display:none}
+.make.s1 .editor,.make.s1 .stage{display:none}
+.make.s1{grid-template-columns:minmax(0,520px);grid-template-areas:"panel";justify-content:center}
+.make.s1 .panel{position:static}
+.make.s1 .pane{max-height:none}
 .s1intro{background:#f4f1ff;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55;color:#4a3fb0;margin-bottom:14px}
 .s2intro{background:#fff8d6;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55;color:#6b5400;margin-bottom:12px}
 .steps button b{width:22px;height:22px;border-radius:50%;background:#d9d9df;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
@@ -182,7 +185,6 @@ p.d{color:var(--sub);margin:0 0 14px;font-size:14px;line-height:1.55}
 @media (min-width:1240px){
   main{max-width:1440px}.hd{max-width:1440px}
   .make{grid-template-columns:340px minmax(0,1fr) 330px;grid-template-areas:"panel stage editor"}
-  .make.s1{grid-template-columns:340px minmax(0,1fr)}
   .editor{position:sticky;top:72px}
   .editor .tools .gap{display:none}
   .edhead .sp{flex-basis:100%;height:0}
@@ -333,7 +335,7 @@ header{background:rgba(255,255,255,.9)}
    </div>
 
    <div class="pane on" id="pane-c">
-    <div class="s1intro"><b>먼저 상품 이름과 소구점만 적어요.</b><br>다 적고 아래 <b>✨ 글 만들기</b>를 누르면, 글을 한 장씩 고치는 화면으로 넘어가요.</div>
+    <div class="s1intro"><b>먼저 상품 이름과 소구점만 적어요.</b><br>다 적고 아래 <b>✨ 글 만들기</b>를 누르면 캐러셀 글이 만들어지고, 미리보기와 한 장씩 고치는 화면이 나와요.</div>
     <label class="l" for="topic" style="margin-top:0">상품 이름</label>
     <input class="in" id="topic" placeholder="예: 무선 핸디 청소기" maxlength="30">
     <label class="l" for="points">소구점 <span class="lsub">한 줄에 하나씩 · "소구점 - 설명"으로 쓰면 더 좋아요</span></label>
